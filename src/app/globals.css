@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
+/*
+ * DS Ethiopia design tokens — STARTER PALETTE (proposal).
+ * Swap these values for the official DS brand values when they are ready.
+ * Every component reads from these variables, so changing them here restyles
+ * the whole site. Never hard-code colours, radii or fonts inside components.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surfaces */
+  --background: #faf8f4; /* warm paper */
+  --foreground: #0e1a2b; /* ink navy */
+  --card: #ffffff;
+  --card-foreground: #0e1a2b;
+  --muted: #f1ede5;
+  --muted-foreground: #4f5868;
+  --border: #e3ddd1;
+  --input: #d8d1c3;
+
+  /* Brand */
+  --primary: #12355b; /* deep DS blue */
+  --primary-foreground: #ffffff;
+  --accent: #e3a92b; /* Ebenezer gold — fills and highlights, not body text */
+  --accent-foreground: #0e1a2b;
+  --secondary: #e9eef4;
+  --secondary-foreground: #12355b;
+  --ring: #12355b;
+
+  /* Feedback */
+  --destructive: #b42318;
+  --success: #2f6b4f;
+
+  /* Shape and motion */
+  --radius: 0.875rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  /* Inter for Latin; Ethiopic glyphs fall through to Noto Sans Ethiopic. */
+  --font-sans: "Inter Variable", "Noto Sans Ethiopic Variable", ui-sans-serif,
+    system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  :lang(am) {
+    line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

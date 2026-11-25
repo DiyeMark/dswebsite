@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dsethiopia.org — first draft
 
-## Getting Started
+The partner-facing website for **Digital Strategies Ethiopia**, the digital department of Great Commission Ministry Ethiopia.
+Tagline: *Saturating Ethiopia. Inspiring Africa.*
 
-First, run the development server:
+This is a first draft: structure, components and real content from the DS reports are in place. Brand colours, logo,
+photos and a few links still need final values (see `docs/CONTENT-TODO.md`).
+
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Cache Components, every page prerendered as static HTML) |
+| Styling | Tailwind CSS 4 with design tokens as CSS variables (`src/app/globals.css`) |
+| Components | shadcn-style components you own (`src/components/ui`), plus site components (`src/components/site`) |
+| Fonts | Inter + Noto Sans Ethiopic, self-hosted from npm via Fontsource (no Google Fonts request) |
+| Icons | lucide-react (tree-shaken, only used icons ship) |
+| Forms | `/api/partner` route handler → email (Resend), Google Sheet and Telegram, all optional |
+| Analytics | Plausible, enabled by one environment variable |
+| Hosting | Vercel |
+
+Runtime dependencies are deliberately few: `next`, `react`, `react-dom`, `clsx`, `tailwind-merge`,
+`class-variance-authority`, `lucide-react` and two Fontsource font packages.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Node.js 20.9 or newer is required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                    one folder per page (Home, Our Work, Impact, For Churches, Gara Hub,
+                          Partner, Resources, About, Give), case studies at /impact/[slug],
+                          the partner form API at /api/partner, sitemap and robots
+  components/ui/          primitives: button, card, badge, form fields
+  components/site/        header, footer, hero visual, stat row, pillar cards, case-study card…
+  content/                ALL site text and numbers, as typed data — edit these, not the pages
+  lib/utils.ts            cn() class merger
+docs/
+  DESIGN-SYSTEM.md        tokens and the rules for bringing in components from other sources
+  CONTENT-TODO.md         what still needs real values before launch
+```
 
-## Learn More
+The `src/content` files are shaped so they can later move into a headless CMS (Sanity or Payload) without changing
+the pages.
 
-To learn more about Next.js, take a look at the following resources:
+## Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Route | What it does |
+| --- | --- |
+| `/` | Hero, 2022–2025 impact row, Content · Community · Innovation, pathway, featured case study, ways to partner, churches + Gara, link to resources |
+| `/our-work` | The three strategic pillars in detail |
+| `/impact` | Totals, year-by-year table (2022 – Sept 2026), case studies, "How we count" |
+| `/impact/[slug]` | Five case studies, prerendered |
+| `/for-churches` | Yotor (links to yotor.church) and training packages |
+| `/gara-hub` | Official Gara Innovation Hub copy, with links to the bootcamp and #HACKADDIS sites |
+| `/partner` | Four partner segments and the enquiry form (`/partner#church` etc. preselects a segment) |
+| `/resources` | Directory of DS websites, apps and support, with crisis signposting |
+| `/about` | Vision 2031, purpose, vision, mission, values, why digital, Ebenezer timeline |
+| `/give` | One Give page with local (EasyGive) and international options |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Quality bar
 
-## Deploy on Vercel
+Checked on the first draft:
+- Every page is static HTML; JavaScript runs only for the nav highlight, the mobile-menu close and the partner form.
+- axe-core: no WCAG 2 A/AA violations on any page.
+- No horizontal scrolling at 390 px wide.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Keep it that way: see the dependency rules in `docs/DESIGN-SYSTEM.md`.
