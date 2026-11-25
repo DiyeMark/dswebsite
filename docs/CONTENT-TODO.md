@@ -15,6 +15,9 @@ Search the code for `TODO` to find each placeholder.
 - [ ] Brand colours and fonts to replace the starter tokens in `src/app/globals.css`
 - [ ] Final hero tagline, checked against the five-year strategic plan
 
+## Reports
+- [ ] PDF (or page) link for each yearly report — the report cards on the homepage link to /impact until these exist (`src/content/movements.ts`)
+
 ## Facts to confirm
 - [ ] Founding year for the About timeline: the deck says 2008, the reports say 2010 (2010 is used)
 - [ ] 2026 "Connected" figure (48,553 in Jan–Jun) — left out of all totals until confirmed
@@ -25,5 +28,6 @@ Search the code for `TODO` to find each placeholder.
 - [ ] Evangelical Church Fellowship of Harar: happy to be named?
 - [ ] Meskerem Getu: consent to name and image (Ya Mesih)
 - [ ] Partner logos — only with written permission (none shown yet)
-- [ ] Photos: consented, real DS images to replace the CSS hero visual if wanted
+- [ ] Photos: all 30 images in `src/assets/images` come from the DS reports. Confirm consent for every photo where a face can be recognised (event photos in `photos/`), and swap any that can't be cleared. `src/content/media.ts` lists each one with its alt text
+- [ ] Campaign posters: confirm DS owns or may reuse each poster (Tesfa, Ya Mesih, Misikr Negn, campus campaigns)
 - [ ] Never publish religious-background statistics or anything that could identify a new believer

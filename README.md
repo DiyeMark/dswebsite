@@ -41,8 +41,12 @@ src/
                           Partner, Resources, About, Give), case studies at /impact/[slug],
                           the partner form API at /api/partner, sitemap and robots
   components/ui/          primitives: button, card, badge, form fields
-  components/site/        header, footer, hero visual, stat row, pillar cards, case-study card…
+  components/site/        header, footer, hero visual, stat row, pillar cards, case-study card,
+                          campaign gallery, platforms grid, movements mosaic, report cards, photo grid…
   content/                ALL site text and numbers, as typed data — edit these, not the pages
+                          (media.ts lists every image with its alt text; campaigns.ts, movements.ts)
+  assets/images/          photos, campaign posters and product screenshots from the DS reports,
+                          resized and stripped of metadata; next/image serves AVIF/WebP
   lib/utils.ts            cn() class merger
 docs/
   DESIGN-SYSTEM.md        tokens and the rules for bringing in components from other sources
@@ -56,7 +60,7 @@ the pages.
 
 | Route | What it does |
 | --- | --- |
-| `/` | Hero, 2022–2025 impact row, Content · Community · Innovation, pathway, featured case study, ways to partner, churches + Gara, link to resources |
+| `/` | Visual-first: hero with campaign posters, impact row, what we do (photo cards), campaign gallery, all 17 platforms as one journey, movements photo mosaic, featured case study, yearly reports, ways to partner |
 | `/our-work` | The three strategic pillars in detail |
 | `/impact` | Totals, year-by-year table (2022 – Sept 2026), case studies, "How we count" |
 | `/impact/[slug]` | Five case studies, prerendered |

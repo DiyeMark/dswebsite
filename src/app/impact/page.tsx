@@ -6,6 +6,7 @@ import { CaseStudyCard } from "@/components/site/case-study-card";
 import { CtaBand } from "@/components/site/cta-band";
 import { headlinePeriod, headlineStats, howWeCount, yearlyMetrics, years } from "@/content/impact";
 import { caseStudies } from "@/content/case-studies";
+import { photos } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Impact",
@@ -19,6 +20,7 @@ export default function ImpactPage() {
         eyebrow="Impact"
         title="What God has done through digital mission"
         intro="Four years of numbers, honestly counted, and the partnerships behind them."
+        image={photos.campusSummit2025}
       />
 
       <Section>

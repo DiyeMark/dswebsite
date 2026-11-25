@@ -5,6 +5,8 @@ import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
 import { gara } from "@/content/gara";
 import { site } from "@/content/site";
+import { photos } from "@/content/media";
+import { PhotoGrid } from "@/components/site/photo-grid";
 
 export const metadata: Metadata = {
   title: "Gara Innovation Hub",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 export default function GaraHubPage() {
   return (
     <>
-      <PageHero eyebrow={gara.name} title={gara.positioning} intro={gara.intro}>
+      <PageHero eyebrow={gara.name} title={gara.positioning} intro={gara.intro} image={photos.garaBootcamp2026}>
         <Link href="/partner#gara" className={buttonVariants()}>
           Partner with Gara
         </Link>
@@ -36,6 +38,19 @@ export default function GaraHubPage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section tone="muted" title="Life at Gara">
+        <PhotoGrid
+          items={[
+            { ...photos.gmis2025, caption: "GMIS meetup, 2025" },
+            { ...photos.hackaddis2025, caption: "#HACKADDIS, 2025" },
+            { ...photos.bootcampOpening2025, caption: "Missional Bootcamp opening day, 2025" },
+            { ...photos.gmisPanel2025, caption: "GMIS developers panel, 2025" },
+            { ...photos.bootcampClosing2026, caption: "Bootcamp Cohort 3 closing, 2026" },
+            { ...photos.garaSign, caption: "Gara Innovation Hub, Addis Ababa" },
+          ]}
+        />
       </Section>
 
       <Section tone="primary" eyebrow={gara.partnerTitle} title="Invest in the next generation of digital leaders" intro={gara.partnerText}>

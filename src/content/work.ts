@@ -6,6 +6,8 @@
 export type Pillar = {
   id: "content" | "community" | "innovation";
   name: string;
+  /** Plain-language headline for the homepage (no jargon). */
+  plainTitle: string;
   summary: string;
   objective: string;
   highlights: { title: string; text: string }[];
@@ -15,6 +17,7 @@ export const pillars: Pillar[] = [
   {
     id: "content",
     name: "Content",
+    plainTitle: "We share the gospel online",
     summary: "Mobile-first gospel content and mentoring that meets people where they are.",
     objective:
       "Clear, contextualised, mobile-first gospel content that wins, builds and sends the next generation into multiplying discipleship.",
@@ -36,6 +39,7 @@ export const pillars: Pillar[] = [
   {
     id: "community",
     name: "Community",
+    plainTitle: "We grow movements of disciple-makers",
     summary: "A multiplying movement of students, churches and professionals.",
     objective:
       "A multiplying movement of students, churches, professionals and leaders who create content, drive innovation and mobilise digital disciple-makers across Ethiopia and Africa.",
@@ -57,6 +61,7 @@ export const pillars: Pillar[] = [
   {
     id: "innovation",
     name: "Innovation",
+    plainTitle: "We build tools for the Church",
     summary: "Missional, secure and scalable technology for the Church.",
     objective:
       "Missional, secure and scalable technologies that accelerate disciple-making locally and across Africa.",

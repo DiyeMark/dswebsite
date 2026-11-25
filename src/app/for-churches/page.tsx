@@ -7,6 +7,9 @@ import { Section } from "@/components/site/section";
 import { CtaBand } from "@/components/site/cta-band";
 import { trainingPackages } from "@/content/training";
 import { site } from "@/content/site";
+import { photos, screens } from "@/content/media";
+import { PhotoGrid } from "@/components/site/photo-grid";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "For Churches",
@@ -29,6 +32,7 @@ export default function ForChurchesPage() {
         eyebrow="For churches"
         title="Equip your church for the digital age"
         intro="Practical training for your members and leaders, and Yotor — church management built in Ethiopia, for Ethiopian churches."
+        image={photos.churchTraining}
       >
         <Link href="/partner#church" className={buttonVariants()}>
           Request training
@@ -66,7 +70,11 @@ export default function ForChurchesPage() {
               </Link>
             </div>
           </div>
-          <ul className="grid content-start gap-3">
+          <div className="grid content-start gap-4">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl border bg-muted">
+            <Image src={screens.yotorApp.src} alt={screens.yotorApp.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" placeholder="blur" className="object-cover object-top" />
+          </div>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {yotorFeatures.map((f) => (
               <li key={f} className="flex items-start gap-3 rounded-lg bg-muted/60 px-4 py-3.5">
                 <Check className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
@@ -74,6 +82,7 @@ export default function ForChurchesPage() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </Section>
 
@@ -84,6 +93,15 @@ export default function ForChurchesPage() {
         title="Training packages"
         intro="Delivered in your church, on campus or online. Digital Purity is our most requested training among churches, fellowships and schools."
       >
+        <div className="mb-10">
+          <PhotoGrid
+            items={[
+              { ...photos.trainingSession, caption: "Digital Purity and Digital Parenting training" },
+              { ...photos.campusRetreat2023, caption: "Campus leaders retreat, 2023" },
+              { ...photos.regionalSummit2022, caption: "Regional Digital Mission Summit, 2022" },
+            ]}
+          />
+        </div>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {trainingPackages.map((t) => (
             <li key={t.name} className="flex flex-col rounded-xl border bg-card p-6">

@@ -7,6 +7,14 @@ import { CtaBand } from "@/components/site/cta-band";
 import { pillars } from "@/content/work";
 import { pillarStats } from "@/content/impact";
 import { vision2031 } from "@/content/about";
+import { photos, posters, screens } from "@/content/media";
+import Image from "next/image";
+
+const pillarImage = {
+  content: posters.easter2026Finished,
+  community: photos.campusSummit2026,
+  innovation: screens.yotorSite,
+} as const;
 
 export const metadata: Metadata = {
   title: "Our Work",
@@ -16,7 +24,7 @@ export const metadata: Metadata = {
 export default function OurWorkPage() {
   return (
     <>
-      <PageHero eyebrow="Our work" title="Content. Community. Innovation." intro={vision2031}>
+      <PageHero eyebrow="Our work" title="Content. Community. Innovation." intro={vision2031} image={photos.summitPrayer2025}>
         <Link href="/impact" className={buttonVariants()}>
           See our impact
         </Link>
@@ -36,6 +44,9 @@ export default function OurWorkPage() {
                 </p>
                 <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">{p.name}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{p.objective}</p>
+                <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+                  <Image src={pillarImage[p.id].src} alt={pillarImage[p.id].alt} fill sizes="(min-width: 1024px) 35vw, 100vw" placeholder="blur" className="object-cover" />
+                </div>
                 <div className="mt-8 border-t-2 border-accent pt-4">
                   <p className="text-4xl font-semibold tracking-tight">{stat.value}</p>
                   <p className="mt-1 text-muted-foreground">{stat.label}</p>

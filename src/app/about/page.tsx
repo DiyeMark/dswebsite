@@ -4,6 +4,7 @@ import { Section } from "@/components/site/section";
 import { CtaBand } from "@/components/site/cta-band";
 import { ebenezer, extendedValues, statements, timeline, values, vision2031, whyDigital } from "@/content/about";
 import { site } from "@/content/site";
+import { photos } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "About",
@@ -17,6 +18,7 @@ export default function AboutPage() {
         eyebrow="About us"
         title="Behind every screen is a person"
         intro={`Every person has a story, and every story matters to God. ${site.name} is the digital department of ${site.parent}, a ministry of Cru serving in Ethiopia since 1980.`}
+        image={photos.campusRetreat2023}
       />
 
       <Section eyebrow="Vision 2031" title={vision2031}>

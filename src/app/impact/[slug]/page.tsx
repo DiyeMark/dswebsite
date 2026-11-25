@@ -24,7 +24,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/impact/[slug
 
   return (
     <>
-      <PageHero eyebrow={study.kicker} title={study.title} intro={study.summary} />
+      <PageHero eyebrow={study.kicker} title={study.title} intro={study.summary} image={study.image} />
 
       <Container className="py-14 sm:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">

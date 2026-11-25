@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
 import { site } from "@/content/site";
+import { photos } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Give",
@@ -34,6 +35,7 @@ export default function GivePage() {
         eyebrow="Give"
         title="Turn everyday generosity into mission impact"
         intro="Your gift helps us reach the next generation with the gospel and walk with every person who reaches out."
+        image={photos.bootcampClosing2026}
       />
       <Section>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

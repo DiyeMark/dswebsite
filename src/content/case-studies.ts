@@ -6,6 +6,7 @@
  */
 
 import type { Stat } from "./impact";
+import { posters, screens, type Media } from "./media";
 
 export type CaseStudy = {
   slug: string;
@@ -18,6 +19,8 @@ export type CaseStudy = {
   approach: string[];
   results: Stat[];
   next?: string;
+  /** Optional image — only images that truly belong to this story. */
+  image?: Media;
   /** Internal: what still needs sign-off before launch. Not rendered. */
   todo?: string[];
 };
@@ -100,6 +103,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "1,700", label: "mentorship requests" },
       { value: "480", label: "indicated decisions" },
     ],
+    image: posters.misikrNegn2023,
     todo: ["Confirm campaign dates (report gives both 52 days and 7–16 June)"],
   },
   {
@@ -122,6 +126,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "900", label: "counselling and mentorship requests across both campaigns" },
       { value: "320,288", label: "impressions at Christmas 2024" },
     ],
+    image: posters.easter2025Yamesih,
     todo: ["Artist's consent for name and image"],
   },
   {
@@ -145,6 +150,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "20,000", label: "SMS messages sent to church members" },
     ],
     next: "Churches can join the pre-trial at yotor.church.",
+    image: screens.yotorApp,
     todo: ["A church testimonial"],
   },
 ];

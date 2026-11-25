@@ -1,0 +1,84 @@
+/**
+ * Photos, campaign posters and product screenshots from the DS reports (2022–2026).
+ * Static imports give next/image the size and a blur placeholder automatically.
+ * Metadata (including location) was stripped when the files were prepared.
+ * TODO before launch: confirm DS media consent covers these event photos.
+ * Not used on purpose: Jesus Film / TBN images (site is DS only), close-ups of
+ * high-school students, photos that may show public figures, and photos of
+ * individuals from Harar events.
+ */
+import type { StaticImageData } from "next/image";
+
+import garaBootcamp2026 from "@/assets/images/photos/gara-bootcamp-2026.jpg";
+import campusSummit2025 from "@/assets/images/photos/campus-summit-2025.jpg";
+import campusSummit2026 from "@/assets/images/photos/campus-summit-2026.jpg";
+import summitPrayer2025 from "@/assets/images/photos/summit-prayer-2025.jpg";
+import bootcampClosing2026 from "@/assets/images/photos/bootcamp-closing-2026.jpg";
+import bootcampOpening2025 from "@/assets/images/photos/bootcamp-opening-2025.jpg";
+import hackaddis2025 from "@/assets/images/photos/hackaddis-2025.jpg";
+import hackaddis2024 from "@/assets/images/photos/hackaddis-2024.jpg";
+import gmis2025 from "@/assets/images/photos/gmis-2025.jpg";
+import gmisPanel2025 from "@/assets/images/photos/gmis-panel-2025.jpg";
+import garaSign from "@/assets/images/photos/gara-sign.jpg";
+import garaOpening2024 from "@/assets/images/photos/gara-opening-2024.jpg";
+import churchTraining from "@/assets/images/photos/church-training.jpg";
+import trainingSession from "@/assets/images/photos/training-session.jpg";
+import campusRetreat2023 from "@/assets/images/photos/campus-retreat-2023.jpg";
+import regionalSummit2022 from "@/assets/images/photos/regional-summit-2022.jpg";
+
+import easter2026Love from "@/assets/images/campaigns/easter-2026-love.jpg";
+import easter2026Risen from "@/assets/images/campaigns/easter-2026-risen.jpg";
+import easter2026Finished from "@/assets/images/campaigns/easter-2026-finished.jpg";
+import easter2025Yamesih from "@/assets/images/campaigns/easter-2025-yamesih.jpg";
+import easter2025Crown from "@/assets/images/campaigns/easter-2025-crown.jpg";
+import christmas2025Joy from "@/assets/images/campaigns/christmas-2025-joy.jpg";
+import christmas2025Light from "@/assets/images/campaigns/christmas-2025-light.jpg";
+import campusChristmasHope from "@/assets/images/campaigns/campus-christmas-hope.jpg";
+import campusEaster2024 from "@/assets/images/campaigns/campus-easter-2024.jpg";
+import misikrNegn2023 from "@/assets/images/campaigns/misikr-negn-2023.jpg";
+import campusEaster2024Day1 from "@/assets/images/campaigns/campus-easter-2024-day1.jpg";
+
+import yotorSite from "@/assets/images/products/yotor-site.jpg";
+import yotorApp from "@/assets/images/products/yotor-app.jpg";
+import myfellow from "@/assets/images/products/myfellow.jpg";
+
+export type Media = { src: StaticImageData; alt: string };
+
+export const photos = {
+  garaBootcamp2026: { src: garaBootcamp2026, alt: "Gara Missional Bootcamp 2026 participants at Gara Innovation Hub" },
+  campusSummit2025: { src: campusSummit2025, alt: "Campus Digital Strategy leaders at the 2025 national summit" },
+  campusSummit2026: { src: campusSummit2026, alt: "110 campus leaders from 29 universities at the 2026 National Campus DS Leaders Summit" },
+  summitPrayer2025: { src: summitPrayer2025, alt: "Students praying together at the 2025 leaders summit" },
+  bootcampClosing2026: { src: bootcampClosing2026, alt: "Closing day of Gara Missional Bootcamp Cohort 3, 2026" },
+  bootcampOpening2025: { src: bootcampOpening2025, alt: "Opening day of the first Gara Missional Bootcamp, 2025" },
+  hackaddis2025: { src: hackaddis2025, alt: "Participants at #HACKADDIS 2025" },
+  hackaddis2024: { src: hackaddis2024, alt: "Closing programme of #HACKADDIS 2024" },
+  gmis2025: { src: gmis2025, alt: "Christian developers and creators at a Gara Missional Innovators Summit meetup" },
+  gmisPanel2025: { src: gmisPanel2025, alt: "Panel discussion at the GMIS developers meetup, 2025" },
+  garaSign: { src: garaSign, alt: "Gara Innovation Hub sign" },
+  garaOpening2024: { src: garaOpening2024, alt: "Partners and staff gathered at Gara Innovation Hub" },
+  churchTraining: { src: churchTraining, alt: "Young people after a Digital Strategy training at a local church" },
+  trainingSession: { src: trainingSession, alt: "A Digital Purity and Digital Parenting training session" },
+  campusRetreat2023: { src: campusRetreat2023, alt: "Campus leaders at the 2023 National DS Campus Leaders Retreat" },
+  regionalSummit2022: { src: regionalSummit2022, alt: "Student leaders at the 2022 regional Digital Mission Summit" },
+} satisfies Record<string, Media>;
+
+export const posters = {
+  easter2026Love: { src: easter2026Love, alt: "Tesfa Easter 2026 poster: Love written in blood" },
+  easter2026Risen: { src: easter2026Risen, alt: "Tesfa Easter 2026 poster: He is risen" },
+  easter2026Finished: { src: easter2026Finished, alt: "Tesfa Easter 2026 poster: It is finished" },
+  easter2025Yamesih: { src: easter2025Yamesih, alt: "Ya Mesih Easter 2025 campaign poster" },
+  easter2025Crown: { src: easter2025Crown, alt: "Ya Mesih Easter 2025 poster with crown of thorns" },
+  christmas2025Joy: { src: christmas2025Joy, alt: "Tesfa Christmas 2025 poster: Joy to the World" },
+  christmas2025Light: { src: christmas2025Light, alt: "Tesfa Christmas 2025 campaign poster" },
+  campusChristmasHope: { src: campusChristmasHope, alt: "Campus Christmas poster: Hope is born" },
+  campusEaster2024: { src: campusEaster2024, alt: "Campus Easter 2024 #16DaysChallenge poster: Sin defeated" },
+  misikrNegn2023: { src: misikrNegn2023, alt: "Misikr Negn 2023 campaign poster: I am a witness" },
+  campusEaster2024Day1: { src: campusEaster2024Day1, alt: "Campus Easter 2024 day one poster" },
+} satisfies Record<string, Media>;
+
+export const screens = {
+  yotorSite: { src: yotorSite, alt: "Yotor website: church management system" },
+  yotorApp: { src: yotorApp, alt: "Yotor dashboard for a church" },
+  myfellow: { src: myfellow, alt: "MyFellow: find a Christian fellowship on your campus" },
+} satisfies Record<string, Media>;

@@ -29,6 +29,7 @@
   /* Feedback */
   --destructive: #b42318;
   --success: #2f6b4f;
+  --warm: #a8461f; /* terracotta — "walk with people" group */
 
   /* Shape and motion */
   --radius: 0.875rem;
@@ -53,6 +54,7 @@
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
+  --color-warm: var(--warm);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 3px);

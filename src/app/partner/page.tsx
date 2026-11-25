@@ -3,6 +3,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
 import { PartnerForm } from "@/components/site/partner-form";
 import { partnerIntro, segments } from "@/content/partner";
+import { photos } from "@/content/media";
 
 export const metadata: Metadata = {
   title: "Partner With Us",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function PartnerPage() {
   return (
     <>
-      <PageHero eyebrow="Partner with us" title={partnerIntro.quote} intro={partnerIntro.text} />
+      <PageHero eyebrow="Partner with us" title={partnerIntro.quote} intro={partnerIntro.text} image={photos.garaOpening2024} />
       <Section>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <div>
