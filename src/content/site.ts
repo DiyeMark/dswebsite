@@ -17,6 +17,7 @@ export const site = {
     "Digital Strategies, a department of Great Commission Ministry Ethiopia, helps churches and partners make disciples for Christ through digital content, community and innovation.",
   contact: {
     email: "TODO@dsethiopia.org", // TODO: shared partnerships inbox
+    phone: "TODO", // TODO: office phone, e.g. "+251 11 000 0000"
     city: "Addis Ababa, Ethiopia",
   },
   links: {
@@ -30,19 +31,45 @@ export const site = {
   },
 } as const;
 
-export type NavItem = { label: string; href: string };
+export type NavItem = { label: string; href: string; description?: string };
+/** A top-level nav entry; `menu` turns it into a mega-menu dropdown. */
+export type MainNavItem = NavItem & { menu?: "products" | "resources" };
 
-export const mainNav: NavItem[] = [
+export const mainNav: MainNavItem[] = [
+  { label: "Home", href: "/" },
   { label: "Our Work", href: "/our-work" },
+  { label: "Products", href: "/products", menu: "products" },
+  { label: "Resources", href: "/resources", menu: "resources" },
   { label: "Impact", href: "/impact" },
-  { label: "For Churches", href: "/for-churches" },
   { label: "Gara Hub", href: "/gara-hub" },
   { label: "About", href: "/about" },
 ];
 
-export const utilityNav: NavItem[] = [
-  { label: "Find help & resources", href: "/resources" },
-  { label: "Give", href: "/give" },
+/** Columns of the Resources mega menu. */
+export const resourcesMenu: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Learn from our work",
+    items: [
+      { label: "Annual reports", href: "/impact#reports", description: "Our reports, year by year since 2022" },
+      { label: "Case studies", href: "/impact#case-studies", description: "Campaigns built with the Church" },
+      { label: "How we count", href: "/impact#how-we-count", description: "What our numbers mean" },
+    ],
+  },
+  {
+    title: "Find help",
+    items: [
+      { label: "Explore faith", href: "/resources#share", description: "Honest answers about God and life" },
+      { label: "Talk to a mentor", href: "/resources#walk", description: "Free, private one-to-one support" },
+      { label: "Grow in faith", href: "/resources#grow", description: "Podcasts and discipleship for believers" },
+    ],
+  },
+  {
+    title: "For churches",
+    items: [
+      { label: "Training for churches", href: "/for-churches#training", description: "Digital mission training packages" },
+      { label: "Tools for churches", href: "/products#equip", description: "Yotor, MyFellow and more" },
+    ],
+  },
 ];
 
 export const footerNav: { title: string; items: NavItem[] }[] = [
@@ -52,7 +79,8 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Content", href: "/our-work#content" },
       { label: "Community", href: "/our-work#community" },
       { label: "Innovation", href: "/our-work#innovation" },
-      { label: "Case studies", href: "/impact#case-studies" },
+      { label: "Products", href: "/products" },
+      { label: "Partnerships", href: "/partnerships" },
     ],
   },
   {
@@ -62,14 +90,6 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "For churches", href: "/for-churches" },
       { label: "Gara Innovation Hub", href: "/gara-hub" },
       { label: "Give", href: "/give" },
-    ],
-  },
-  {
-    title: "About",
-    items: [
-      { label: "Who we are", href: "/about" },
-      { label: "How we count", href: "/impact#how-we-count" },
-      { label: "Find help & resources", href: "/resources" },
     ],
   },
 ];

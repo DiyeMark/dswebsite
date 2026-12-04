@@ -11,6 +11,8 @@ import { posters, screens, type Media } from "./media";
 export type CaseStudy = {
   slug: string;
   title: string;
+  /** The campaign's own name in Amharic, when it has one. */
+  localName?: string;
   kicker: string;
   partners: string[];
   period: string;
@@ -28,7 +30,8 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "full-gospel-church-city-outreach",
-    title: "216 churches, one city, 20 days",
+    title: "Jesus Loves Everyone",
+    localName: "#ኢየሱስ ሰውን ሁሉ ይወዳል",
     kicker: "Partnership campaign · 2024",
     partners: ["Ethiopian Full Gospel Church"],
     period: "25 November – 14 December 2024",
@@ -38,21 +41,21 @@ export const caseStudies: CaseStudy[] = [
       "The Ethiopian Full Gospel Church planned a city-wide outreach for Addis Ababa and its surrounding cities, from street evangelism to an open-air crusade. It asked DS to lead the digital side and reach people who would never attend an event.",
     approach: [
       "Gathered and trained youth from 216 local churches to create content, share it and talk with people through mentorship.",
-      "Ran a 20-day campaign under the theme #ኢየሱስ ሰውን ሁሉ ይወዳል — \"Jesus loves us all\" — on NextStep, Instagram, Facebook, Telegram and TikTok.",
+      "Ran a 20-day campaign under the theme #ኢየሱስ ሰውን ሁሉ ይወዳል (\"Jesus loves us all\") on NextStep, Instagram, Facebook, Telegram and TikTok.",
       "Routed every request for help to trained counsellors and mentors.",
     ],
     results: [
-      { value: "1,972,319", label: "impressions" },
-      { value: "544,466", label: "people responded" },
-      { value: "4,364", label: "counselling requests" },
-      { value: "1,538", label: "indicated decisions" },
+      { value: "1,972,319", label: "Impressions" },
+      { value: "544,466", label: "People responded" },
+      { value: "4,364", label: "Counselling requests" },
+      { value: "1,538", label: "Indicated decisions" },
     ],
     next: "The trained youth teams remain in their churches as digital mission teams.",
     todo: ["Partner approval and quote", "Number of youth trained"],
   },
   {
     slug: "hope-for-harar",
-    title: "Hope for Harar: three years of equipping the local church",
+    title: "Hope for Harar",
     kicker: "Training and outreach · 2023–2025",
     partners: [
       "Kolfe Kale Hiwot Church",
@@ -65,16 +68,16 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Harar is one of Ethiopia's most historic cities, where access to the gospel has long been limited. Local churches wanted to reach their own cities online but had few people trained to do it.",
     approach: [
-      "2023 — with Kolfe Kale Hiwot Church: 21 days of prayer and fasting, two days of training for 70+ young people and professionals in Harar and Dire Dawa, then a five-day campaign, #በማመንህ ብቻ (\"Just because you believe\").",
-      "2024 — Digital Strategy vision and leadership training for 111 high-school, campus and fellowship leaders from Harar, Dire Dawa, Haramaya and nearby towns.",
-      "2025 — with the Evangelical Church Fellowship of Harar: training for about 2,015 youth, parents, church leaders and counsellors in Digital Mission, Biblical Counseling, Digital Purity, Digital Parenting and Content Strategy, followed by a 10-day digital outreach across participating churches. The Jesus Film in the Harari language was launched during the initiative.",
+      "2023: with Kolfe Kale Hiwot Church: 21 days of prayer and fasting, two days of training for 70+ young people and professionals in Harar and Dire Dawa, then a five-day campaign, #በማመንህ ብቻ (\"Just because you believe\").",
+      "2024: Digital Strategy vision and leadership training for 111 high-school, campus and fellowship leaders from Harar, Dire Dawa, Haramaya and nearby towns.",
+      "2025: with the Evangelical Church Fellowship of Harar: training for about 2,015 youth, parents, church leaders and counsellors in Digital Mission, Biblical Counseling, Digital Purity, Digital Parenting and Content Strategy, followed by a 10-day digital outreach across participating churches. The Jesus Film in the Harari language was launched during the initiative.",
       "Creators trained in Harar went on to help lead the nationwide New Year campaign #እንደገና (\"Renewal\") in Amharic, Afaan Oromo, Harari and Tigrigna.",
     ],
     results: [
-      { value: "2,000+", label: "people trained in 2025" },
-      { value: "333,390", label: "impressions in the 2023 campaign" },
-      { value: "1,143", label: "mentorship requests in 2023" },
-      { value: "8.3M", label: "impressions in the 2025 New Year follow-on campaign" },
+      { value: "2,000+", label: "People trained in 2025" },
+      { value: "333,390", label: "Impressions in the 2023 campaign" },
+      { value: "1,143", label: "Mentorship requests in 2023" },
+      { value: "8.3M", label: "Impressions in the 2025 New Year follow-on campaign" },
     ],
     next: "Local churches now run digital outreach in their own cities, with DS support.",
     todo: [
@@ -84,7 +87,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "misikr-negn",
-    title: "Misikr Negn: three movements, one witness",
+    title: "Misikr Negn",
+    localName: "#ምስክር ነኝ",
     kicker: "Partnership campaign · 2023",
     partners: ["Kale Hiwot Church", "Antsokia movement", "Christian social media influencers"],
     period: "June 2023",
@@ -98,10 +102,10 @@ export const caseStudies: CaseStudy[] = [
       "Created graphics, videos, TikTok challenges and clear invitations to respond.",
     ],
     results: [
-      { value: "1M+", label: "impressions" },
-      { value: "41,000", label: "interactions" },
-      { value: "1,700", label: "mentorship requests" },
-      { value: "480", label: "indicated decisions" },
+      { value: "1M+", label: "Impressions" },
+      { value: "41,000", label: "Interactions" },
+      { value: "1,700", label: "Mentorship requests" },
+      { value: "480", label: "Indicated decisions" },
     ],
     image: posters.misikrNegn2023,
     todo: ["Confirm campaign dates (report gives both 52 days and 7–16 June)"],
@@ -121,10 +125,10 @@ export const caseStudies: CaseStudy[] = [
       "Easter 2025: a 12-day campaign (9–20 April), #እነሆ_ያመሲሕ, with influencers, street evangelism and prison ministry; each day focused on one theme of the crucifixion and resurrection.",
     ],
     results: [
-      { value: "6.2M", label: "impressions at Easter 2025" },
-      { value: "507,968", label: "interactions at Easter 2025" },
-      { value: "900", label: "counselling and mentorship requests across both campaigns" },
-      { value: "320,288", label: "impressions at Christmas 2024" },
+      { value: "6.2M", label: "Impressions at Easter 2025" },
+      { value: "507,968", label: "Interactions at Easter 2025" },
+      { value: "900", label: "Counselling and mentorship requests across both campaigns" },
+      { value: "320,288", label: "Impressions at Christmas 2024" },
     ],
     image: posters.easter2025Yamesih,
     todo: ["Artist's consent for name and image"],
@@ -145,8 +149,8 @@ export const caseStudies: CaseStudy[] = [
       "Introduced it to 18 leaders from Mulu Wongel, Mekane Yesus and Gelila Revival churches in Bishoftu; several churches signed MoUs and three started using it straight away.",
     ],
     results: [
-      { value: "289", label: "churches using Yotor" },
-      { value: "876", label: "leaders, pastors and staff on the system" },
+      { value: "289", label: "Churches using Yotor" },
+      { value: "876", label: "Leaders, pastors and staff on the system" },
       { value: "20,000", label: "SMS messages sent to church members" },
     ],
     next: "Churches can join the pre-trial at yotor.church.",

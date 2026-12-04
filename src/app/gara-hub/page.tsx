@@ -1,70 +1,75 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
+import { ArrowUpRight } from "iconoir-react";
 import { buttonVariants } from "@/components/ui/button";
-import { PageHero } from "@/components/site/page-hero";
-import { Section } from "@/components/site/section";
-import { gara } from "@/content/gara";
+import { Container } from "@/components/site/container";
+import { CtaBand } from "@/components/site/cta-band";
+import { PhotoHero } from "@/components/site/photo-hero";
+import { RevealText } from "@/components/site/reveal-text";
+import { GaraFigures, GaraOfferings, GaraPartner, GaraQuote } from "@/components/site/gara-sections";
+import { gara, garaFacts } from "@/content/gara";
 import { site } from "@/content/site";
 import { photos } from "@/content/media";
-import { PhotoGrid } from "@/components/site/photo-grid";
 
-export const metadata: Metadata = {
-  title: "Gara Innovation Hub",
-  description: gara.positioning,
-};
+export const metadata: Metadata = pageMeta("Gara Innovation Hub", gara.positioning);
 
+/**
+ * Gara Innovation Hub, in the site's patterns: photo hero, big statement with
+ * figures, the four official offerings as photo/words rows, a participant's
+ * words on navy, the gold partner band, and the closing band.
+ * All Gara wording is the official copy (src/content/gara.ts).
+ */
 export default function GaraHubPage() {
   return (
     <>
-      <PageHero eyebrow={gara.name} title={gara.positioning} intro={gara.intro} image={photos.garaBootcamp2026}>
-        <Link href="/partner#gara" className={buttonVariants()}>
+      <PhotoHero
+        eyebrow={gara.name}
+        lines={["Innovation, discipleship", "and mission"]}
+        intro={gara.positioning}
+        photo={photos.garaBootcamp2026}
+        position="center 40%"
+      >
+        <Link href="/partner#gara" className={buttonVariants({ variant: "accent", size: "xl" })}>
           Partner with Gara
         </Link>
-        <a href={site.links.bootcamp} className={buttonVariants({ variant: "outline" })}>
-          Missional Bootcamp
+        <a
+          href={site.links.bootcamp}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonVariants({
+            variant: "outline",
+            size: "xl",
+            className: "gap-1.5 border-0 bg-white/15 text-white backdrop-blur-md hover:bg-white/25",
+          })}
+        >
+          Missional Bootcamp <ArrowUpRight className="size-4" aria-hidden />
         </a>
-        <a href={site.links.hackaddis} className={buttonVariants({ variant: "outline" })}>
-          #HACKADDIS
-        </a>
-      </PageHero>
+      </PhotoHero>
 
-      <Section title="What happens at Gara" intro={gara.offeringsIntro}>
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {gara.offerings.map((o, i) => (
-            <li key={o.name} className="rounded-xl border bg-card p-7">
-              <span className="text-sm font-semibold text-primary/70">0{i + 1}</span>
-              <h3 className="mt-2 text-xl font-semibold">{o.name}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{o.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tone="muted" title="Life at Gara">
-        <PhotoGrid
-          items={[
-            { ...photos.gmis2025, caption: "GMIS meetup, 2025" },
-            { ...photos.hackaddis2025, caption: "#HACKADDIS, 2025" },
-            { ...photos.bootcampOpening2025, caption: "Missional Bootcamp opening day, 2025" },
-            { ...photos.gmisPanel2025, caption: "GMIS developers panel, 2025" },
-            { ...photos.bootcampClosing2026, caption: "Bootcamp Cohort 3 closing, 2026" },
-            { ...photos.garaSign, caption: "Gara Innovation Hub, Addis Ababa" },
-          ]}
+      {/* Who Gara is for, then the figures */}
+      <Container className="py-24 sm:py-32">
+        <RevealText
+          className="max-w-5xl text-3xl leading-[1.12] font-normal tracking-[-0.02em] sm:text-4xl lg:text-[3.5rem]"
+          text={gara.intro}
         />
-      </Section>
+        <p className="mt-10 text-muted-foreground">
+          Open since {garaFacts.opened} in {garaFacts.city}.
+        </p>
+        <div className="mt-14 sm:mt-20">
+          <GaraFigures />
+        </div>
+      </Container>
 
-      <Section tone="primary" eyebrow={gara.partnerTitle} title="Invest in the next generation of digital leaders" intro={gara.partnerText}>
-        <ul className="flex flex-wrap gap-3">
-          {gara.partnerOptions.map((p) => (
-            <li key={p} className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-[0.95rem]">
-              {p}
-            </li>
-          ))}
-        </ul>
-        <Link href="/partner#gara" className={buttonVariants({ variant: "accent", size: "lg", className: "mt-10" })}>
-          Partner with Gara
-        </Link>
-      </Section>
+      <GaraOfferings />
+      <GaraQuote />
+      <GaraPartner />
+
+      <CtaBand
+        title="Build with us"
+        primary={{ label: "Partner with Gara", href: "/partner#gara" }}
+        secondary={{ label: "Give", href: "/give" }}
+      />
     </>
   );
 }

@@ -38,3 +38,24 @@ export const gara = {
     "Collaborate on innovation initiatives",
   ],
 } as const;
+
+/**
+ * Proof points for the Gara page, from the DS reports (2024–2026) as
+ * gathered in the knowledge base. Cohort 3 of the Bootcamp met at Beza
+ * International Church and partner centres, so the Bootcamp is presented as a
+ * Gara programme, not as something that always happens in the building.
+ */
+export const garaFacts = {
+  opened: "June 2024",
+  city: "Addis Ababa",
+  figures: [
+    { value: "328", label: "Young people through three Missional Bootcamp cohorts, 2025–2026" },
+    { value: "270+", label: "Developers, creators and influencers at GMIS meetups, 2025" },
+    { value: "80", label: "Builders and 9 projects at #HACKADDIS 2025" },
+    { value: "9.1/10", label: "Participant rating for the February 2026 Bootcamp" },
+  ],
+  quote: {
+    text: "Whatever our skill is, there is always a way to preach the Gospel through that skill.",
+    who: "Missional Bootcamp participant, 2026",
+  },
+} as const;

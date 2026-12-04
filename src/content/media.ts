@@ -12,6 +12,8 @@ import type { StaticImageData } from "next/image";
 import garaBootcamp2026 from "@/assets/images/photos/gara-bootcamp-2026.jpg";
 import campusSummit2025 from "@/assets/images/photos/campus-summit-2025.jpg";
 import campusSummit2026 from "@/assets/images/photos/campus-summit-2026.jpg";
+import heroCampusSummit2026 from "@/assets/images/photos/hero-campus-summit-2026.jpg";
+import heroSummitPrayer2025 from "@/assets/images/photos/hero-summit-prayer-2025.jpg";
 import summitPrayer2025 from "@/assets/images/photos/summit-prayer-2025.jpg";
 import bootcampClosing2026 from "@/assets/images/photos/bootcamp-closing-2026.jpg";
 import bootcampOpening2025 from "@/assets/images/photos/bootcamp-opening-2025.jpg";
@@ -23,6 +25,7 @@ import garaSign from "@/assets/images/photos/gara-sign.jpg";
 import garaOpening2024 from "@/assets/images/photos/gara-opening-2024.jpg";
 import churchTraining from "@/assets/images/photos/church-training.jpg";
 import trainingSession from "@/assets/images/photos/training-session.jpg";
+import walkingCrowd from "@/assets/images/photos/walking-crowd.jpg";
 import campusRetreat2023 from "@/assets/images/photos/campus-retreat-2023.jpg";
 import regionalSummit2022 from "@/assets/images/photos/regional-summit-2022.jpg";
 
@@ -32,6 +35,8 @@ import easter2026Finished from "@/assets/images/campaigns/easter-2026-finished.j
 import easter2025Yamesih from "@/assets/images/campaigns/easter-2025-yamesih.jpg";
 import easter2025Crown from "@/assets/images/campaigns/easter-2025-crown.jpg";
 import christmas2025Joy from "@/assets/images/campaigns/christmas-2025-joy.jpg";
+import christmasWord from "@/assets/images/campaigns/christmas-word-became-flesh.jpg";
+import hopePsalm23 from "@/assets/images/campaigns/hope-psalm-23.jpg";
 import christmas2025Light from "@/assets/images/campaigns/christmas-2025-light.jpg";
 import campusChristmasHope from "@/assets/images/campaigns/campus-christmas-hope.jpg";
 import campusEaster2024 from "@/assets/images/campaigns/campus-easter-2024.jpg";
@@ -44,7 +49,17 @@ import myfellow from "@/assets/images/products/myfellow.jpg";
 
 export type Media = { src: StaticImageData; alt: string };
 
+/** Homepage hero slideshow, in order. The first is preloaded. */
+export const heroSlides = () => [
+  photos.hero,
+  { src: heroSummitPrayer2025, alt: photos.summitPrayer2025.alt },
+  photos.garaBootcamp2026,
+  photos.hackaddis2025,
+];
+
 export const photos = {
+  /** Larger copy for the full-width homepage hero. */
+  hero: { src: heroCampusSummit2026, alt: "Campus leaders from 29 universities waving at the 2026 National Campus DS Leaders Summit" },
   garaBootcamp2026: { src: garaBootcamp2026, alt: "Gara Missional Bootcamp 2026 participants at Gara Innovation Hub" },
   campusSummit2025: { src: campusSummit2025, alt: "Campus Digital Strategy leaders at the 2025 national summit" },
   campusSummit2026: { src: campusSummit2026, alt: "110 campus leaders from 29 universities at the 2026 National Campus DS Leaders Summit" },
@@ -59,11 +74,14 @@ export const photos = {
   garaOpening2024: { src: garaOpening2024, alt: "Partners and staff gathered at Gara Innovation Hub" },
   churchTraining: { src: churchTraining, alt: "Young people after a Digital Strategy training at a local church" },
   trainingSession: { src: trainingSession, alt: "A Digital Purity and Digital Parenting training session" },
+  walkingCrowd: { src: walkingCrowd, alt: "People walking across a sunlit square" },
   campusRetreat2023: { src: campusRetreat2023, alt: "Campus leaders at the 2023 National DS Campus Leaders Retreat" },
   regionalSummit2022: { src: regionalSummit2022, alt: "Student leaders at the 2022 regional Digital Mission Summit" },
 } satisfies Record<string, Media>;
 
 export const posters = {
+  christmasWord: { src: christmasWord, alt: "Tesfa Christmas poster: the Word became flesh, John 1:14, over the nativity" },
+  hopePsalm23: { src: hopePsalm23, alt: "Tesfa poster: He restores my soul, Psalm 23, over a shepherd with sheep" },
   easter2026Love: { src: easter2026Love, alt: "Tesfa Easter 2026 poster: Love written in blood" },
   easter2026Risen: { src: easter2026Risen, alt: "Tesfa Easter 2026 poster: He is risen" },
   easter2026Finished: { src: easter2026Finished, alt: "Tesfa Easter 2026 poster: It is finished" },

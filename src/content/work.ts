@@ -24,15 +24,15 @@ export const pillars: Pillar[] = [
     highlights: [
       {
         title: "Seasonal campaigns",
-        text: "Focused 5–20 day outreaches around Easter, Ethiopian New Year and Christmas on TikTok, Telegram, Facebook, Instagram and YouTube — often with churches, artists and student teams.",
+        text: "Focused 5–20 day outreaches around Easter, Ethiopian New Year and Christmas on TikTok, Telegram, Facebook, Instagram and YouTube, often with churches, artists and student teams.",
       },
       {
         title: "Always-on channels",
-        text: "Tesfa, HabeshaStudent, Everybarataa and EveryStudent help seekers explore who God is in Amharic, Afaan Oromo and English.",
+        text: "Tesfa, HabeshaStudent, EveryBarataa and EveryStudent help seekers explore who God is in Amharic, Afaan Oromo and English.",
       },
       {
         title: "Mentoring and follow-up",
-        text: "Gemenaye and The Mentor Ministry connect people facing personal struggles with trained mentors; Addishiwot delivers daily discipleship on Telegram.",
+        text: "Gemenaye and The Mentor Ministry connect people facing personal struggles with trained mentors; Addis Hiwot helps new believers take their first steps.",
       },
     ],
   },
@@ -50,7 +50,7 @@ export const pillars: Pillar[] = [
       },
       {
         title: "Training for churches",
-        text: "Digital Mission, Digital Purity, Digital Parenting and more — delivered in churches, campuses and online.",
+        text: "Digital Mission, Digital Purity, Digital Parenting and more, delivered in churches, campuses and online.",
       },
       {
         title: "Gara Innovation Hub",
@@ -68,11 +68,11 @@ export const pillars: Pillar[] = [
     highlights: [
       {
         title: "Yotor church management",
-        text: "Members, teams, messaging, finance and reporting in one place — now used by 289 churches.",
+        text: "Members, teams, messaging, finance and reporting in one place, now used by 289 churches.",
       },
       {
         title: "Tools for ministry",
-        text: "MyFellow for campus fellowships, an event management system, EasyGive for giving, and AI tools such as AI Persona and the Digital Evangelist assistant.",
+        text: "MyFellow for campus fellowships, an event management system, EasyGive for giving, and AI Persona for ministry conversations.",
       },
       {
         title: "#HACKADDIS and bootcamps",
@@ -85,26 +85,26 @@ export const pillars: Pillar[] = [
 /** Homepage audience cards — each with its own action. */
 export const audiences = [
   {
-    title: "Ministry & resource partners",
-    text: "Strengthen the pathway from first click to mature faith.",
+    title: "Ministry partners",
+    text: "Strengthen the path from first click to mature faith.",
     cta: "Partner with us",
     href: "/partner#ministry",
   },
   {
-    title: "Churches & denominations",
-    text: "Equip your members for the digital age and run your church on Yotor.",
+    title: "Churches",
+    text: "Train your members and run your church on Yotor.",
     cta: "Equip your church",
     href: "/for-churches",
   },
   {
     title: "Creators & technologists",
-    text: "Bring your skills to the mission through Gara Innovation Hub.",
+    text: "Bring your skills to Gara Innovation Hub.",
     cta: "Build with us",
     href: "/gara-hub",
   },
   {
     title: "Digital mentors",
-    text: "Walk with people who reach out to us online.",
+    text: "Walk with people who reach out online.",
     cta: "Become a mentor",
     href: "/partner#mentor",
   },

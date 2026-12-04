@@ -45,7 +45,7 @@ export const timeline: { year: string; text: string }[] = [
   },
   {
     year: "2025",
-    text: "Hope to Harar, the first Gara Missional Bootcamp, the GMIS meetup series, and 53 million gospel impressions.",
+    text: "Hope for Harar, the first Gara Missional Bootcamp, the GMIS meetup series, and 53 million gospel impressions.",
   },
   {
     year: "2024",

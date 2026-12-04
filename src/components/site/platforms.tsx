@@ -1,106 +1,189 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { productGroups } from "@/content/products";
-import { screens } from "@/content/media";
-import { site } from "@/content/site";
+import { ArrowUpRight } from "iconoir-react";
+import { productGroups, type Product } from "@/content/products";
+import { productLogos } from "@/content/product-logos";
+import { Container } from "./container";
+import { cn } from "@/lib/utils";
 
-const groupStyle: Record<string, { dot: string; tile: string }> = {
-  share: { dot: "bg-accent", tile: "bg-accent/15 text-foreground" },
-  walk: { dot: "bg-warm", tile: "bg-warm/12 text-warm" },
-  grow: { dot: "bg-success", tile: "bg-success/12 text-success" },
-  equip: { dot: "bg-primary", tile: "bg-primary/10 text-primary" },
-};
+/** The journey: three steps, each with its platforms in order. */
+const STEPS = (["share", "walk", "grow"] as const).map((id) => {
+  const g = productGroups.find((x) => x.id === id)!;
+  return { id, title: g.homeTitle, intro: g.intro, items: g.items };
+});
+/** One colour per step, used for its dot, number and card labels. */
+const STEP_COLOR = ["bg-accent", "bg-warm", "bg-success"];
 
-function initials(name: string) {
-  const words = name.replace(/\(.*\)/, "").trim().split(/\s+/);
-  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
-}
-
-/** Every DS platform on one screen, grouped by the journey they serve. */
+/**
+ * Platforms as one journey (after the "Our advantages" pattern): on the left a
+ * heading that stays in view, the three steps with the current one marked (each
+ * links to its step), and a line that fills as you scroll; on the right, each
+ * step's heading stays pinned at the top while its cards scroll under it.
+ */
 export function Platforms() {
+  const listRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const list = listRef.current;
+    const bar = barRef.current;
+    if (!list || !bar) return;
+    let frame = 0;
+    const update = () => {
+      const r = list.getBoundingClientRect();
+      const mid = window.innerHeight * 0.55;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      // the step of the card crossing the middle of the screen
+      const blocks = list.querySelectorAll<HTMLElement>("[data-step]");
+      let step = 0;
+      blocks.forEach((c) => {
+        if (c.getBoundingClientRect().top < mid) step = Number(c.dataset.step);
+      });
+      setActive(step);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
-    <div>
-      <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {productGroups.map((g, i) => {
-          const style = groupStyle[g.id];
-          return (
-            <li key={g.id} className="flex flex-col rounded-xl border bg-card p-5">
-              <div className="flex items-center gap-2.5">
-                <span className={`size-2.5 rounded-full ${style.dot}`} aria-hidden />
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Step {i + 1}</span>
-              </div>
-              <h3 className="mt-2 text-lg font-semibold">{g.homeTitle}</h3>
-              <ul className="mt-4 space-y-3">
-                {g.items.map((p) => (
-                  <li key={p.name} className="flex items-center gap-3">
-                    <span
-                      aria-hidden
-                      className={`grid size-9 shrink-0 place-items-center rounded-lg text-[0.7rem] font-bold ${style.tile}`}
+    <section aria-labelledby="platforms-title" className="py-20 sm:py-28">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Left: stays in view while the cards scroll */}
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-primary/80">Our platforms</p>
+              <h2 id="platforms-title" className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl">
+                One journey, from a first question to a growing faith
+              </h2>
+
+              <ol className="mt-10 hidden space-y-1 lg:block">
+                {STEPS.map((st, i) => (
+                  <li key={st.id}>
+                    <a
+                      href={`#step-${st.id}`}
+                      aria-current={i === active ? "step" : undefined}
+                      className={cn(
+                        "flex items-center gap-3 py-1 text-xl font-semibold transition-colors duration-300 hover:text-foreground",
+                        i === active ? "text-foreground" : "text-foreground/30",
+                      )}
                     >
-                      {initials(p.name)}
-                    </span>
-                    <span className="min-w-0 leading-tight">
-                      <span className="block text-[0.95rem] font-medium">
-                        {p.name}
-                        {p.status !== "Live" && (
-                          <span className="ml-1.5 rounded-full bg-muted px-1.5 py-0.5 align-middle text-[0.65rem] font-medium text-muted-foreground">
-                            Coming soon
-                          </span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "size-2.5 rounded-full transition-all duration-300",
+                          i === active ? cn(STEP_COLOR[i], "scale-125") : "bg-foreground/20",
                         )}
-                      </span>
-                      <span className="block text-sm text-muted-foreground">{p.tagline}</span>
-                    </span>
+                      />
+                      <span className="text-sm font-medium tabular-nums">0{i + 1}</span>
+                      {st.title}
+                      <span className="text-sm font-medium text-muted-foreground tabular-nums">({st.items.length})</span>
+                    </a>
                   </li>
                 ))}
-              </ul>
-            </li>
-          );
-        })}
-      </ol>
+              </ol>
 
-      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-        <Showcase
-          title="Yotor"
-          text="Church management used by 289 churches"
-          href={site.links.yotor}
-          image={screens.yotorApp}
-        />
-        <Showcase
-          title="MyFellow"
-          text="Helps new students find a fellowship on campus"
-          href="https://myfellow.et"
-          image={screens.myfellow}
-        />
+              <span aria-hidden className="mt-10 hidden h-0.5 w-full overflow-hidden rounded-full bg-muted lg:block">
+                <span ref={barRef} className="block h-full origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
+              </span>
+            </div>
+          </div>
+
+          {/* Right: the three steps, each with its own heading, then its platforms */}
+          <div ref={listRef} className="space-y-14 lg:col-span-7">
+            {STEPS.map((st, i) => (
+              <section key={st.id} id={`step-${st.id}`} data-step={i} aria-labelledby={`step-${st.id}-title`} className="scroll-mt-28">
+                {/* Desktop: pinned at the top while this step's cards scroll under it; the
+                    white strip above covers the gap when the navbar hides. */}
+                <header className="relative z-10 mb-2 flex items-start gap-4 bg-background pt-5 pb-5 lg:sticky lg:before:absolute lg:before:inset-x-0 lg:before:bottom-full lg:before:h-[var(--header-h)] lg:before:bg-background lg:top-[var(--header-h)]">
+                  <span
+                    className={cn(
+                      "grid size-11 shrink-0 place-items-center rounded-full text-base font-semibold text-white tabular-nums",
+                      STEP_COLOR[i],
+                      i === 0 && "text-accent-foreground",
+                    )}
+                  >
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <h3 id={`step-${st.id}-title`} className="text-2xl leading-tight font-semibold tracking-[-0.02em] sm:text-3xl">
+                      {st.title}
+                    </h3>
+                    <p className="mt-1 text-muted-foreground">{st.intro}</p>
+                  </div>
+                </header>
+                <ol className="space-y-2">
+                  {st.items.map((p) => (
+                    <li key={p.name}>
+                      <PlatformCard product={p} />
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </div>
+
+      </Container>
+    </section>
+  );
+}
+
+function PlatformCard({ product: p }: { product: Product }) {
+  const logo = productLogos[p.name];
+  const name = p.name.replace("The Mentor Ministry (TMM)", "The Mentor Ministry");
+  const body = (
+    <div className="grid content-start gap-5 rounded-2xl bg-muted p-7 transition-colors duration-300 group-hover:bg-[#ececec] sm:h-64 sm:p-9 xl:h-52 xl:grid-cols-[1.1fr_1fr] xl:content-center xl:items-center xl:gap-6">
+      <div>
+        <div className="flex items-center gap-4">
+          <span className="grid size-12 shrink-0 place-items-center">
+            {logo ? (
+              <Image src={logo} alt="" sizes="48px" className="size-full object-contain" />
+            ) : (
+              <span className="grid size-12 place-items-center rounded-xl bg-white text-sm font-bold text-primary">{p.name.slice(0, 2)}</span>
+            )}
+          </span>
+          <h4 className="text-2xl leading-tight font-semibold tracking-[-0.02em] sm:text-3xl">
+            {name}
+            {p.status !== "Live" && (
+              <span className="ml-2 inline-block translate-y-[-0.2em] rounded-full bg-accent px-2 py-0.5 align-middle text-xs font-semibold tracking-normal text-accent-foreground">
+                Soon
+              </span>
+            )}
+          </h4>
+        </div>
       </div>
-
-      <Link href="/resources" className="mt-8 inline-flex items-center gap-1.5 font-medium text-primary hover:underline">
-        Explore all platforms <ArrowRight className="size-4" aria-hidden />
-      </Link>
+      <div className="flex items-end justify-between gap-4 xl:items-center">
+        <p className="text-base leading-relaxed text-muted-foreground">{p.description}</p>
+        {p.href && (
+          <ArrowUpRight
+            className="size-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+            aria-hidden
+          />
+        )}
+      </div>
     </div>
   );
-}
-
-function Showcase({ title, text, href, image }: { title: string; text: string; href: string; image: { src: import("next/image").StaticImageData; alt: string } }) {
-  return (
-    <a href={href} className="group block overflow-hidden rounded-xl border bg-card">
-      <div className="border-b bg-muted/60 px-4 py-2.5">
-        <div className="flex gap-1.5" aria-hidden>
-          <span className="size-2.5 rounded-full bg-foreground/15" />
-          <span className="size-2.5 rounded-full bg-foreground/15" />
-          <span className="size-2.5 rounded-full bg-foreground/15" />
-        </div>
-      </div>
-      <div className="relative aspect-[16/9] overflow-hidden">
-        <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" placeholder="blur" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
-      </div>
-      <div className="flex items-center justify-between gap-4 p-5">
-        <div>
-          <p className="font-semibold">{title}</p>
-          <p className="text-sm text-muted-foreground">{text}</p>
-        </div>
-        <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
-      </div>
+  return p.href ? (
+    <a href={p.href} className="group block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+      {body}
     </a>
+  ) : (
+    <div className="group">{body}</div>
   );
 }
+

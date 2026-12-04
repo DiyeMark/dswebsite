@@ -10,15 +10,19 @@
 
 export type Stat = { value: string; label: string; note?: string };
 
-/** Homepage impact row — cumulative 2022–2025. */
+/**
+ * Headline totals, January 2022 – September 2026 (sum of `yearlyMetrics` below,
+ * checked against the knowledge base table, Dec 2026).
+ * Connected stays 2022–2025 until the 2026 figure (49,296, marked "verify") is confirmed.
+ */
 export const headlineStats: Stat[] = [
-  { value: "114M+", label: "times our gospel content appeared on screens" },
-  { value: "211,000+", label: "people who told us they decided to follow Jesus" },
-  { value: "30,000+", label: "people connected to a mentor" },
-  { value: "36,000+", label: "believers trained and equipped as digital missionaries" },
+  { value: "163,057,170", label: "Times our gospel content appeared on screens" },
+  { value: "259,469", label: "People who told us they decided to follow Jesus" },
+  { value: "30,095", label: "People connected to a mentor", note: "2022–2025. The 2026 figure is being verified." },
+  { value: "40,970", label: "Believers trained and equipped as digital missionaries" },
 ];
 
-export const headlinePeriod = "2022–2025";
+export const headlinePeriod = "January 2022 to September 2026";
 
 /** Year-by-year table for the Impact page. */
 export const years = ["2022", "2023", "2024", "2025", "2026 (Jan–Sep)"] as const;
@@ -77,7 +81,7 @@ export const howWeCount: { term: string; definition: string }[] = [
 
 /** Three pillar proof points (DS 2030: Content · Community · Innovation). */
 export const pillarStats = {
-  content: { value: "53M", label: "gospel impressions in 2025" },
-  community: { value: "110", label: "campus leaders from 29 universities at the 2026 summit" },
-  innovation: { value: "289", label: "churches using Yotor (Sept 2026)" },
+  content: { value: "53M", label: "Gospel impressions in 2025" },
+  community: { value: "110", label: "Campus leaders from 29 universities at the 2026 summit" },
+  innovation: { value: "289", label: "Churches using Yotor (Sept 2026)" },
 } as const;

@@ -8,14 +8,14 @@
  */
 :root {
   /* Surfaces */
-  --background: #faf8f4; /* warm paper */
+  --background: #ffffff;
   --foreground: #0e1a2b; /* ink navy */
   --card: #ffffff;
   --card-foreground: #0e1a2b;
-  --muted: #f1ede5;
+  --muted: #f4f4f4;
   --muted-foreground: #4f5868;
-  --border: #e3ddd1;
-  --input: #d8d1c3;
+  --border: #f4f4f4;
+  --input: #f4f4f4;
 
   /* Brand */
   --primary: #12355b; /* deep DS blue */
@@ -34,6 +34,26 @@
   /* Shape and motion */
   --radius: 0.875rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth (squircle) corners on cards and panels, where the browser supports
+   it; elsewhere they are ordinary rounded corners. Pills stay round. */
+@supports (corner-shape: squircle) {
+  .rounded-sm,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .smooth-corners {
+    corner-shape: squircle;
+  }
+}
+
+/* extra-wide screens (sorted with sm…2xl by size) */
+@theme {
+  --breakpoint-wide: 87.5rem; /* 1400px */
+  --breakpoint-3xl: 112.5rem; /* 1800px */
 }
 
 @theme inline {
@@ -56,17 +76,36 @@
   --color-success: var(--success);
   --color-warm: var(--warm);
 
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 3px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
+  /* Small, smooth corners everywhere (buttons and pills stay fully round) */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
 
-  /* Inter for Latin; Ethiopic glyphs fall through to Noto Sans Ethiopic. */
-  --font-sans: "Inter Variable", "Noto Sans Ethiopic Variable", ui-sans-serif,
+  /* Google Sans covers both Latin and Ethiopic (its own Ethiopic subset loads only when needed). */
+  --font-sans: "Google Sans Variable", "Google Sans", ui-sans-serif,
     system-ui, sans-serif;
 }
 
 @layer base {
+  /* one tight letter-spacing for every title (uppercase labels set their own) */
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.03em;
+  }
+
+  :root {
+    --header-h: 4rem; /* matches the header: 64px on phones, 80px from lg */
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --header-h: 5rem;
+    }
+  }
   * {
     border-color: var(--border);
   }
@@ -78,7 +117,6 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
   :lang(am) {
@@ -100,6 +138,43 @@
   }
 }
 
+/* What we do: pinned text swaps in when a new pillar's pictures reach the centre */
+.wwd-swap {
+  animation: wwd-in 0.5s ease both;
+}
+@keyframes wwd-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Hero slide counter: the current line fills over the slide's 6 seconds */
+@keyframes slide-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Big statement: words fade in from a blur, one after another (see reveal-text.tsx) */
+.reveal-word {
+  display: inline;
+}
+[data-reveal="in"] .reveal-word {
+  transition:
+    opacity 0.7s ease,
+    filter 0.7s ease;
+}
+[data-reveal="waiting"] .reveal-word {
+  opacity: 0.12;
+  filter: blur(8px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -110,4 +185,130 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Hero intro styles live in components/site/hero-intro-style.tsx (rendered with the page). */
+
+
+/* Mega menu (navbar dropdowns): the panel drops down, the column lines draw
+   in, then each link rises from behind its own mask, one after another. */
+/* the menu card drops down from under the bar (6px corners kept while it clips) */
+.mega-panel {
+  clip-path: inset(0 0 100% 0 round 6px);
+  visibility: hidden;
+  transition:
+    clip-path 0.42s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 0.42s;
+}
+.mega-panel[data-open="true"] {
+  clip-path: inset(0 0 0 0 round 6px);
+  visibility: visible;
+  transition:
+    clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s;
+}
+.mega-reveal {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mega-line {
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mega-panel[data-open="true"] .mega-reveal > span {
+    animation: mega-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.3s + var(--d, 0) * 0.045s);
+  }
+  .mega-panel[data-open="true"] .mega-card {
+    animation: mega-card 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.3s + var(--d, 0) * 0.06s);
+  }
+  .mega-panel[data-open="true"] .mega-line {
+    animation: mega-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: calc(0.2s + var(--d, 0) * 0.06s);
+  }
+}
+@keyframes mega-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes mega-card {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mega-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+
+/* Line patterns on the four brand colours: one pattern per colour, everywhere that colour is a
+   full band (tiles in public/patterns, made from the 01/04/05/10 artwork). White strokes on a
+   layer behind the content: opacity 25%, blend mode soft light
+   (--pattern-opacity, --pattern-blend). Fixed, small scale (each copy of the art
+   960px wide); the tile is the art mirrored both ways, so it repeats without a seam.
+   navy → flow (01), gold → diagonal (04), terracotta → swirl (05), green → wave (10). */
+:root {
+  --pattern-opacity: 0.25;
+  --pattern-blend: soft-light;
+  --pattern-navy: url("/patterns/navy.webp");
+  --pattern-gold: url("/patterns/gold.webp");
+  --pattern-terracotta: url("/patterns/terracotta.webp");
+  --pattern-green: url("/patterns/green.webp");
+}
+.pattern-navy,
+.pattern-gold,
+.pattern-terracotta,
+.pattern-green {
+  position: relative;
+  isolation: isolate;
+}
+.pattern-navy::before,
+.pattern-gold::before,
+.pattern-terracotta::before,
+.pattern-green::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--pattern);
+  background-size: 1920px auto;
+  background-position: center top;
+  background-repeat: repeat;
+  opacity: var(--pattern-opacity);
+  mix-blend-mode: var(--pattern-blend);
+}
+.pattern-navy { --pattern: var(--pattern-navy); }
+.pattern-gold { --pattern: var(--pattern-gold); }
+.pattern-terracotta { --pattern: var(--pattern-terracotta); }
+.pattern-green { --pattern: var(--pattern-green); }
+
+/* The same pattern as a layer of its own, for panels whose colour changes (Movements): set
+   --pattern on it, put it inside an isolated element with the colour, and fade its opacity
+   between 0 and var(--pattern-opacity). */
+.pattern-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--pattern);
+  background-size: 1920px auto;
+  background-position: center top;
+  background-repeat: repeat;
+  mix-blend-mode: var(--pattern-blend);
 }

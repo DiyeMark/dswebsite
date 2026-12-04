@@ -1,0 +1,88 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+import type { Media } from "@/content/media";
+import { Container } from "./container";
+
+/**
+ * Full-screen photo hero for inner pages: eyebrow, a two-line title (second
+ * line gold) rising from masks, a short intro and optional buttons, all at
+ * the bottom left. The header turns light over it: add the page's path to
+ * `isHome` in header-shell.tsx. Mark the main photo `priority`.
+ *
+ * The motion runs once the site loader has finished (html[data-loaded]) and
+ * on every visit within the site, because it uses animations, not transitions.
+ */
+export function PhotoHero({
+  eyebrow,
+  lines,
+  intro,
+  photo,
+  position = "center",
+  children,
+}: {
+  eyebrow: string;
+  lines: [string, string];
+  intro?: string;
+  photo: Media;
+  /** object-position of the photo, e.g. "center 30%" */
+  position?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="relative isolate -mt-[var(--header-h)] flex h-svh min-h-[36rem] items-end overflow-hidden bg-[#0a0a0a] text-white">
+      <style>{CSS}</style>
+      <div className="hero-media ph-media absolute inset-0 -z-20">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          priority
+          sizes="100vw"
+          placeholder="blur"
+          className="object-cover"
+          style={{ objectPosition: position }}
+        />
+      </div>
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[75%] bg-gradient-to-t from-[#0a0a0a]/90 via-[#0a0a0a]/55 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#0a0a0a]/50 to-transparent" />
+      {/* a soft shade from the left, behind the words */}
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-[#0a0a0a]/60 via-[#0a0a0a]/25 to-transparent sm:w-3/4" />
+      <Container className="w-full pb-14 sm:pb-20">
+        <p className="ph-rise text-sm font-semibold tracking-[0.14em] text-accent uppercase" style={{ "--i": 0 } as React.CSSProperties}>
+          {eyebrow}
+        </p>
+        <h1 className="mt-5 max-w-5xl text-5xl leading-[0.98] font-medium sm:text-6xl lg:text-8xl">
+          <span className="ph-line" style={{ "--i": 0 } as React.CSSProperties}>
+            <span>{lines[0]}</span>
+          </span>
+          <span className="ph-line text-accent" style={{ "--i": 1 } as React.CSSProperties}>
+            <span>{lines[1]}</span>
+          </span>
+        </h1>
+        {intro && (
+          <p className="ph-rise mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl" style={{ "--i": 1 } as React.CSSProperties}>
+            {intro}
+          </p>
+        )}
+        {children && (
+          <div className="ph-rise mt-9 flex flex-wrap gap-3" style={{ "--i": 2 } as React.CSSProperties}>
+            {children}
+          </div>
+        )}
+      </Container>
+    </section>
+  );
+}
+
+const CSS = `
+@keyframes ph-zoom { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes ph-line { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes ph-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.ph-line { display: block; padding-bottom: 0.12em; margin-bottom: -0.12em; clip-path: inset(-0.6em -0.6em 0 -0.6em); }
+.ph-line > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-loaded] .ph-media { animation: ph-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  html[data-loaded] .ph-line > span { animation: ph-line 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.35s + var(--i, 0) * 0.14s); }
+  html[data-loaded] .ph-rise { animation: ph-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.2s + var(--i, 0) * 0.45s); }
+}
+`;

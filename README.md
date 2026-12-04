@@ -13,14 +13,14 @@ photos and a few links still need final values (see `docs/CONTENT-TODO.md`).
 | Framework | Next.js 16 (App Router, Cache Components, every page prerendered as static HTML) |
 | Styling | Tailwind CSS 4 with design tokens as CSS variables (`src/app/globals.css`) |
 | Components | shadcn-style components you own (`src/components/ui`), plus site components (`src/components/site`) |
-| Fonts | Inter + Noto Sans Ethiopic, self-hosted from npm via Fontsource (no Google Fonts request) |
-| Icons | lucide-react (tree-shaken, only used icons ship) |
+| Fonts | Google Sans (Latin + Ethiopic), self-hosted from npm via Fontsource (no Google Fonts request) |
+| Icons | Iconoir via `iconoir-react` (tree-shaken, only used icons ship) — iconoir.com |
 | Forms | `/api/partner` route handler → email (Resend), Google Sheet and Telegram, all optional |
 | Analytics | Plausible, enabled by one environment variable |
 | Hosting | Vercel |
 
 Runtime dependencies are deliberately few: `next`, `react`, `react-dom`, `clsx`, `tailwind-merge`,
-`class-variance-authority`, `lucide-react` and two Fontsource font packages.
+`class-variance-authority`, `iconoir-react` and one Fontsource font package.
 
 ## Run it
 

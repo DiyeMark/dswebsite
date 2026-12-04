@@ -1,20 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/assets/images/brand/ds-logo.png";
+import logoWhite from "@/assets/images/brand/ds-logo-white.png";
 
-/** Placeholder wordmark — replace with the official DS logo (SVG) when available. */
+/**
+ * Official GCME Digital Strategies logo.
+ * Brand blue everywhere; the white version shows when what is directly behind it
+ * is a hero photo or a dark section (group-data-[logo-light=true]/header, see header-shell.tsx).
+ */
 export function Logo() {
+  const img = "h-8 w-auto sm:h-9 lg:h-10";
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="DS Ethiopia, home">
-      <span
-        aria-hidden
-        className="relative grid size-9 place-items-center rounded-lg bg-primary text-sm font-bold text-primary-foreground"
-      >
-        DS
-        <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-accent ring-2 ring-background" />
-      </span>
-      <span className="leading-tight">
-        <span className="block text-[0.95rem] font-semibold">DS Ethiopia</span>
-        <span className="hidden text-xs text-muted-foreground sm:block">Digital Strategies · GCME</span>
-      </span>
+    <Link href="/" className="inline-flex shrink-0" aria-label="Great Commission Ministry Ethiopia, Digital Strategies, home">
+      <Image src={logo} alt="" sizes="180px" loading="eager" className={`${img} group-data-[logo-light=true]/header:hidden`} />
+      <Image src={logoWhite} alt="" sizes="180px" loading="eager" className={`${img} hidden group-data-[logo-light=true]/header:block`} />
     </Link>
   );
 }

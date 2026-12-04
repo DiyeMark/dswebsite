@@ -8,7 +8,12 @@ export type SegmentId = "ministry" | "church" | "gara" | "mentor";
 export type Segment = {
   id: SegmentId;
   title: string;
+  /** One short line, used on the homepage cards. */
   text: string;
+  /** Who this way is for. */
+  forWho: string;
+  /** What you would do together. */
+  what: string;
   routedTo: string;
   responseTime: string;
   interestLabel: string;
@@ -16,16 +21,18 @@ export type Segment = {
 };
 
 export const partnerIntro = {
-  quote: "If you want to go far, go together.",
-  text:
-    "Every campaign, training and tool in our story was built with someone: local churches, global ministries, creators and generous friends. Today our greatest need is people and partners who will help us walk with every person who reaches out, because demand for mentoring now outpaces the mentors we have.",
+  verse: "The harvest is plentiful but the workers are few.",
+  reference: "Matthew 9:37–38",
+  text: "Choose how you would like to help. We will reply within a week.",
 };
 
 export const segments: Segment[] = [
   {
     id: "ministry",
-    title: "Ministry & resource partners",
-    text: "Help us strengthen the pathway from first click to mature faith. We seek partners in digital discipleship systems, content creation and distribution, technology (AI, platforms and tools), and campus and youth movements.",
+    title: "Ministry partners",
+    text: "Strengthen the path from first click to mature faith.",
+    forWho: "Mission organisations, funders and resource partners",
+    what: "Work with us on content, discipleship tools, technology or funding.",
     routedTo: "DS Leadership",
     responseTime: "within 5 working days",
     interestLabel: "Area of interest",
@@ -39,8 +46,10 @@ export const segments: Segment[] = [
   },
   {
     id: "church",
-    title: "Churches & denominations",
-    text: "Equip your members for the digital age with our training packages, or run your church or denomination on Yotor, as 289 churches already do.",
+    title: "Churches",
+    text: "Train your members and run your church on Yotor.",
+    forWho: "Pastors, church leaders and denominations",
+    what: "Bring our trainings to your members, or run your church on Yotor.",
     routedTo: "Training & Mobilization",
     responseTime: "within 3 working days",
     interestLabel: "What would help your church?",
@@ -55,8 +64,10 @@ export const segments: Segment[] = [
   },
   {
     id: "gara",
-    title: "Creators, technologists & Gara collaborations",
-    text: "Bring your skills to the mission: sponsor programs, co-host GMIS meetups or #HACKADDIS, provide expertise, support the physical hub, or collaborate on innovation initiatives.",
+    title: "Creators & technologists",
+    text: "Bring your skills to Gara Innovation Hub.",
+    forWho: "Developers, designers, creators and professionals",
+    what: "Join Gara events and programmes, or share what you know.",
     routedTo: "Gara Innovation Hub",
     responseTime: "within 5 working days",
     interestLabel: "How would you like to take part?",
@@ -70,8 +81,10 @@ export const segments: Segment[] = [
   },
   {
     id: "mentor",
-    title: "Become a digital mentor",
-    text: "Walk with people who reach out to us online. We train and support every mentor.",
+    title: "Digital mentors",
+    text: "Walk with people who reach out online. We train you.",
+    forWho: "Believers who love to listen and pray with people",
+    what: "Answer people who reach out to us online. We train and support you.",
     routedTo: "Mentoring & follow-up team",
     responseTime: "within 5 working days",
     interestLabel: "Languages you can mentor in",

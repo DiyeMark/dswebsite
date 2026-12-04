@@ -21,6 +21,7 @@ const buttonStyles = cva(
         sm: "h-9 px-4 text-sm",
         md: "h-11 px-5 text-[0.95rem]",
         lg: "h-12 px-6 text-base",
+        xl: "h-14 px-8 text-[1.05rem]",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },
