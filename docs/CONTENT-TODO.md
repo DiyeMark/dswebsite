@@ -17,7 +17,7 @@ Content comes from the DS reports (2022 to September 2026), the Gara content doc
 - [ ] A larger Misikr Negn poster (current one is 414 × 414)
 - [ ] A sharper Evangelical Church Fellowship of Harar logo (current one is 74 × 74)
 - [ ] Antsokia movement logo (shows initials now)
-- [ ] Screenshots of EasyGive, AI Persona and the event tool (tool strip shows icons now)
+- [ ] Screenshots of EasyGive and the event tool (tool strip shows icons now)
 
 ## Facts to confirm
 - [ ] Founding year: the deck says 2008, the reports say 2010 (2010 is used on About)

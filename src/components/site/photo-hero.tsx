@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import Image from "next/image";
 import type { Media } from "@/content/media";
 import { Container } from "./container";
@@ -11,6 +11,12 @@ import { Container } from "./container";
  *
  * The motion runs once the site loader has finished (html[data-loaded]) and
  * on every visit within the site, because it uses animations, not transitions.
+ *
+ * Pass `backdrop` instead of a photo for a white hero with something live
+ * behind the words (the campus map): dark words, the second line navy, as
+ * on the other white heroes. The words let clicks through to the map
+ * there, so add buttons to such a hero only with pointer-events back on.
+ * Leave that page out of `isHome`.
  */
 export function PhotoHero({
   eyebrow,
@@ -18,53 +24,73 @@ export function PhotoHero({
   intro,
   photo,
   position = "center",
+  backdrop,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   lines: [string, string];
   intro?: string;
-  photo: Media;
+  photo?: Media;
+  /** fills the hero instead of the photo, on navy */
+  backdrop?: ReactNode;
   /** object-position of the photo, e.g. "center 30%" */
   position?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="relative isolate -mt-[var(--header-h)] flex h-svh min-h-[36rem] items-end overflow-hidden bg-[#0a0a0a] text-white">
+    <section
+      className={`relative isolate -mt-[var(--header-h)] flex h-svh min-h-[36rem] items-end overflow-hidden ${backdrop ? "bg-white text-foreground" : "bg-[#0a0a0a] text-white"}`}
+    >
       <style>{CSS}</style>
-      <div className="hero-media ph-media absolute inset-0 -z-20">
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          fill
-          priority
-          sizes="100vw"
-          placeholder="blur"
-          className="object-cover"
-          style={{ objectPosition: position }}
-        />
-      </div>
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[75%] bg-gradient-to-t from-[#0a0a0a]/90 via-[#0a0a0a]/55 to-transparent" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#0a0a0a]/50 to-transparent" />
-      {/* a soft shade from the left, behind the words */}
-      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-[#0a0a0a]/60 via-[#0a0a0a]/25 to-transparent sm:w-3/4" />
-      <Container className="w-full pb-14 sm:pb-20">
-        <p className="ph-rise text-sm font-semibold tracking-[0.14em] text-accent uppercase" style={{ "--i": 0 } as React.CSSProperties}>
-          {eyebrow}
-        </p>
-        <h1 className="mt-5 max-w-5xl text-5xl leading-[0.98] font-medium sm:text-6xl lg:text-8xl">
+      {backdrop ? (
+        <div className="absolute inset-0 -z-20">{backdrop}</div>
+      ) : (
+        photo && (
+          <div className="hero-media ph-media absolute inset-0 -z-20">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              priority
+              sizes="100vw"
+              placeholder="blur"
+              className="object-cover"
+              style={{ objectPosition: position }}
+            />
+          </div>
+        )
+      )}
+      {/* shades keep the words readable: dark over a photo, a white wash from the bottom left over a backdrop */}
+      {backdrop ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_55%_at_0%_100%,#fff_35%,rgb(255_255_255/0.75)_60%,transparent_100%)]" />
+      ) : (
+        <>
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[75%] bg-gradient-to-t from-[#0a0a0a]/90 via-[#0a0a0a]/55 to-transparent" />
+          <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#0a0a0a]/50 to-transparent" />
+          {/* a soft shade from the left, behind the words */}
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-[#0a0a0a]/60 via-[#0a0a0a]/25 to-transparent sm:w-3/4" />
+        </>
+      )}
+      <Container className={`w-full pb-14 sm:pb-20 ${backdrop ? "pointer-events-none" : ""}`}>
+        {eyebrow && (
+          <p className="ph-rise mb-5 text-sm font-semibold tracking-[0.14em] text-accent uppercase" style={{ "--i": 0 } as React.CSSProperties}>
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="max-w-5xl text-5xl leading-[0.98] font-medium sm:text-6xl lg:text-8xl">
           <span className="ph-line" style={{ "--i": 0 } as React.CSSProperties}>
             <span>{lines[0]}</span>
           </span>
-          <span className="ph-line text-accent" style={{ "--i": 1 } as React.CSSProperties}>
+          <span className={`ph-line ${backdrop ? "text-primary" : "text-accent"}`} style={{ "--i": 1 } as React.CSSProperties}>
             <span>{lines[1]}</span>
           </span>
         </h1>
         {intro && (
-          <p className="ph-rise mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl" style={{ "--i": 1 } as React.CSSProperties}>
+          <p className={`ph-rise mt-7 max-w-xl text-lg leading-relaxed sm:text-xl ${backdrop ? "text-muted-foreground" : "text-white/85"}`} style={{ "--i": 1 } as React.CSSProperties}>
             {intro}
           </p>
         )}
-        {children && (
+        {Children.toArray(children).length > 0 && (
           <div className="ph-rise mt-9 flex flex-wrap gap-3" style={{ "--i": 2 } as React.CSSProperties}>
             {children}
           </div>

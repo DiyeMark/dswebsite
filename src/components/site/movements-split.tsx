@@ -48,9 +48,10 @@ export function MovementsSplit() {
   return (
     <section aria-labelledby="movements-title" className="relative">
       <div className="grid lg:grid-cols-2">
-        {/* Left: a small heading that stays in view, then one block per movement */}
+        {/* Left: a small heading at the top (it scrolls away with the page, so it never
+            sits over a movement's title), then one block per movement */}
         <div className="px-5 sm:px-10 lg:pr-16 lg:pl-20">
-          <header className="z-10 -mx-5 flex items-baseline gap-3 bg-background px-5 pt-24 pb-4 sm:-mx-10 sm:px-10 sm:pt-32 lg:sticky lg:top-[var(--header-h)] lg:-mr-16 lg:-ml-20 lg:pt-4 lg:pr-16 lg:pl-20">
+          <header className="flex items-baseline gap-3 pt-24 pb-4 sm:pt-32">
             <p className="text-sm font-semibold tracking-[0.14em] text-primary/80 uppercase">Movements</p>
             <span aria-hidden className="text-sm text-muted-foreground">·</span>
             <h2 id="movements-title" className="text-sm font-medium tracking-normal text-muted-foreground">

@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, SoundHigh, SoundOff } from "iconoir-react";
+import { BookStack, SoundHigh, SoundOff } from "iconoir-react";
 import { Bookshelf, type BookshelfBook } from "@/components/motion/bookshelf";
 import { reports } from "@/content/movements";
 import { cn } from "@/lib/utils";
+import { ReportReader } from "./report-reader";
 
 const titleFor = (r: (typeof reports)[number]) =>
   r.year === "2026" ? `Report 2026 · ${r.headline}` : `Annual Report ${r.year}`;
@@ -14,6 +15,7 @@ const books: BookshelfBook[] = reports.map((r) => ({
   title: titleFor(r),
   author: "GCME Digital Strategies",
   color: r.book.color,
+  coverImage: r.cover,
   thickness: r.book.thickness,
 }));
 
@@ -26,16 +28,18 @@ const WALL = [
 
 /**
  * Every report as a book. Click a spine to pull it out; click the open cover
- * (or the link below) to read that year's PDF in a new tab. Sound can be switched off.
+ * (or the button below) to read it as a flipbook (ReportReader: PDF.js + StPageFlip).
+ * Sound, on the shelf and in the book, can be switched off.
  */
 export function ReportShelf() {
   const [open, setOpen] = useState<string | null>(reports[1]?.year ?? null);
   const [sound, setSound] = useState(true);
   const report = reports.find((r) => r.year === open);
 
+  const [reading, setReading] = useState<string | null>(null);
+  const readingReport = reports.find((r) => r.year === reading);
   const openPdf = (year: string) => {
-    const pdf = reports.find((r) => r.year === year)?.pdf;
-    if (pdf) window.open(pdf, "_blank", "noopener,noreferrer");
+    if (reports.find((r) => r.year === year)?.pdf) setReading(year);
   };
 
   return (
@@ -82,6 +86,7 @@ export function ReportShelf() {
           onOpenBookClick={openPdf}
           sound={sound}
           height={320}
+          coverRatio={0.707}
           className="relative w-full"
           labels={{ label: "Digital Strategies reports" }}
         />
@@ -93,14 +98,14 @@ export function ReportShelf() {
             <p className="text-lg font-semibold">{titleFor(report)}</p>
             <p className="mt-0.5 text-sm text-muted-foreground">{report.stats.join(" · ")}</p>
             {report.pdf ? (
-              <a
-                href={report.pdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+              <button
+                type="button"
+                onClick={() => setReading(report.year)}
+                className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Click the cover or read the PDF <ArrowUpRight className="size-4" aria-hidden />
-              </a>
+                <BookStack className="size-4" aria-hidden />
+                Read the report
+              </button>
             ) : (
               <p className="mt-3 text-sm text-muted-foreground">PDF coming soon</p>
             )}
@@ -109,6 +114,9 @@ export function ReportShelf() {
           <p className="text-sm text-muted-foreground">Click a book to pull it off the shelf.</p>
         )}
       </div>
+      {readingReport?.pdf && (
+        <ReportReader pdf={readingReport.pdf} title={titleFor(readingReport)} sound={sound} onClose={() => setReading(null)} />
+      )}
     </div>
   );
 }

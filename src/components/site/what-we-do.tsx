@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "iconoir-react";
 import { pillars, type Pillar } from "@/content/work";
 import { pillarStats } from "@/content/impact";
-import { photos, posters, screens, type Media } from "@/content/media";
+import { photos, posters, screens, toolPosters, type Media } from "@/content/media";
 import { Container } from "./container";
 import { cn } from "@/lib/utils";
 import { ProgressiveBlur } from "./progressive-blur";
@@ -14,8 +14,10 @@ import { ProgressiveBlur } from "./progressive-blur";
 /**
  * Six pictures per pillar, shown as a 2-column stack that scrolls past the pinned text.
  * `label` shows on hover: the campaign (content), the event (community) or the product (innovation).
+ * `position` is where a picture is anchored when its frame crops it (the
+ * homepage's tall panel trims a 4:5 poster's sides): "left" keeps the words.
  */
-export const gallery: Record<Pillar["id"], { media: Media; label: string }[]> = {
+export const gallery: Record<Pillar["id"], { media: Media; label: string; position?: string }[]> = {
   content: [
     { media: posters.christmasWord, label: "Tesfa Christmas, John 1:14" },
     { media: posters.hopePsalm23, label: "Tesfa, Psalm 23" },
@@ -33,8 +35,8 @@ export const gallery: Record<Pillar["id"], { media: Media; label: string }[]> = 
     { media: photos.campusRetreat2023, label: "National DS Campus Leaders Retreat 2023" },
   ],
   innovation: [
-    { media: screens.yotorApp, label: "Yotor church management" },
-    { media: screens.myfellow, label: "MyFellow" },
+    { media: toolPosters.yotor, label: "Yotor church management", position: "left center" },
+    { media: toolPosters.myfellow, label: "MyFellow", position: "left center" },
     { media: photos.hackaddis2025, label: "#HACKADDIS 2025" },
     { media: photos.gmis2025, label: "GMIS developers meetup 2025" },
     { media: screens.yotorSite, label: "Yotor" },

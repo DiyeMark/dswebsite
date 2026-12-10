@@ -39,13 +39,13 @@ shared motion lives in `src/components/site/motion.tsx`.
 | Big figure | `text-4xl sm:text-5xl xl:text-6xl font-semibold tabular-nums` |
 
 Every `h1`–`h4` gets `letter-spacing: -0.03em` from the base layer; uppercase labels set their own wide tracking.
-Only one big title on screen at a time: when a section has several big items, its own heading becomes a small pinned line (see Movements).
+Only one big title on screen at a time: when a section has several big items, its own heading becomes a small line above the first item that scrolls away with it (see Movements). Never pin it: the items' titles would slide under it.
 
 ## Header and menus
 
 | Piece | How it works | Where |
 | --- | --- | --- |
-| Floating header | Sticky, no background of its own: logo left, the menu centred in a 56px glass bar with 6px corners, Give and "Partner with us" (same height, 6px corners) right. No drop shadow | `header.tsx`, `header-shell.tsx` |
+| Floating header | Sticky, no background of its own: logo left (below the hero it hides while scrolling down and returns on the way up), the menu centred in a 56px glass bar with 6px corners, Give and "Partner with us" (same height, 6px corners) right. No drop shadow | `header.tsx`, `header-shell.tsx` |
 | Header tones | Set as data attributes on `<header>`, children style with `group-data-[…]/header`. `overlay`: light style (white text, gold "Partner with us") over the hero photo, any dark section, or the dimmed page when a menu is open. `float`: firmer light frost (`#f4f4f4/85`) once scrolled over light content. `deep`: over dark sections the bar is tinted navy so its text also reads where it crosses something light. `logo-light`: the logo follows what is directly behind it, so split sections get the right logo | `header-shell.tsx` |
 | Dark detection | As you scroll, the header reads the first solid background behind three points (logo, centre, buttons) through a 1px canvas, so any colour format works. A section can state its tone with `data-tone="dark"` or `"light"` | `header-shell.tsx` |
 | Menu toggles | Products and Resources each have a small square plus that turns into a cross while open. Opens on hover or click (a click right after a hover-open keeps it open); closes on Escape, outside click or navigation | `mega-nav.tsx` |
@@ -77,7 +77,7 @@ Easing: `EASE_OUT` `cubic-bezier(0.22, 1, 0.36, 1)` for things arriving; `EASE_I
 
 | Pattern | Component | Notes |
 | --- | --- | --- |
-| Full-screen photo hero | `PhotoHero` (About, Gara Hub); home has its own slideshow | Two-line title, second line gold; shades at the bottom, top and left; add the path to `isHome` in `header-shell.tsx`. Home: the headline and its buttons on the left, one short Vision 2031 line (17px, medium) on the right |
+| Full-screen photo hero | `PhotoHero` (About, Gara Hub); home has its own slideshow | Two-line title, second line gold; shades at the bottom, top and left; add the path to `isHome` in `header-shell.tsx`. Home: the headline with its buttons under it |
 | Big statement + figures | Home, `/about` | `RevealText`, then `ImpactNumbers` |
 | Joined card band | `WaysToPartner`, About `Statements` | One white band on gold or grey, cards split by lines, number `01` above a bold title |
 | Navy band | About `VisionBand`, `CtaBand` | Huge gold number or verse, white text, gold eyebrow |
@@ -97,6 +97,7 @@ Easing: `EASE_OUT` `cubic-bezier(0.22, 1, 0.36, 1)` for things arriving; `EASE_I
 | Doors hero | `ResourcesHero` | Two-line title beside "Which sounds like you?": coloured pill links, one per need, slide in and jump to their part of the page |
 | Need rows | `FindHelp` | A coloured tile with the need as a question (uncovered from the left) beside joined rows of platforms: logo, name, tagline, round arrow |
 | Joined halves on navy | `ChurchesBand` (Resources) | Navy band, gold eyebrow, masked title; one white band of two halves split by a line: photo uncovered from below, `01` above a bold title, one counted figure on the right, the names as pills (or tool logos), a round arrow |
+| Programme page | `ProgrammePage` (Our Work: bootcamp, campus movement, hackathons) | Photo hero (the campus movement page has a white hero instead, with a big dotted map of Ethiopia running off the right edge behind the headline: `CampusMap`, campuses in `src/content/campuses.ts`, the map generated from Natural Earth into `src/content/ethiopia-map.ts`); four figures in one muted band; cohorts or editions on navy as joined white cells (gold tag, title, when, counted figure, pills); how it works as zig-zag photo rows; quotes or teams on gold as joined white cards; closing band. All content in `src/content/programmes.ts` |
 | Hover list | `CaseStudyList` (Impact), `LearnBand` (Resources) | Big titles in rows with a key figure and a round arrow; on desktop the row's picture follows the pointer. Use this rather than a grid of picture cards |
 | Funnel | `Funnel` (Our Work) | Four bars grow up from a baseline, each shorter than the last, with counted totals: seen, engaged, decided, followed up |
 | Pillar section | `PillarSection` | The pillar name huge, rising from its mask; summary beside one counted figure; three photo cards uncovered from below. Third pillar on navy |
@@ -110,9 +111,11 @@ Easing: `EASE_OUT` `cubic-bezier(0.22, 1, 0.36, 1)` for things arriving; `EASE_I
 | Product on navy | `YotorBand` | Masked title, gold counted figures, screenshot uncovered from the right, joined feature cells |
 | Give | `/give` | Verse title with a gold underline that draws; three cards (what gifts carry) drop in and bob; two big coloured ways to give; a link not set yet reads "coming soon" |
 | Partner hero | `PartnerHero` + `HarvestField` | Verse in two lines with a breathing gold underline on "few"; beside it the verse drawn: gold grains sway, a few navy workers, one pulsing open place labelled "You?" |
-| Steps | `StepHead` in `PartnerForm` | One step at a time: step 1 shows only the choices (nothing preselected); choosing folds it to one line with "Change" and opens step 2. Each choice says who it is for and what you would do |
+| Steps | `StepHead` in `PartnerForm` (old) | One step at a time: step 1 shows only the choices (nothing preselected); choosing folds it to one line with "Change" and opens step 2. Each choice says who it is for and what you would do |
 | Custom dropdown | `Listbox` (`ui/listbox.tsx`) | Replaces native selects: starts empty with a placeholder, soft panel, check on the chosen option, full keyboard support |
-| Choose-then-form | `PartnerForm` | Four cards in one band (hover turns navy); the thank-you check draws itself |
+| Choose-then-form | `PartnerForm` (old, kept at `/partner/old`) | Four cards in one band (hover turns navy); the thank-you check draws itself |
+| Simple form | `PartnerSimpleForm` (`/partner`) | One grey card: name, email, phone, how they would like to partner (a list; `/partner#church` etc. picks it), Send; then a thank-you with their first name and a gold check that pops |
+| Logo grid | `PartnerLogos` (homepage, "Partnerships") | Cells divided by thin lines (`foreground/10`), no dots or tiles; the section label sits above the grid, outside the lines. 2 across on phones, 3 on tablets, 4 on desktop; empty cells finish the last row. Logos black and white (initials in a black circle until a logo file arrives); on hover the cell turns `#f4f4f4`, the logo takes its colour and the name appears at the bottom (always there for screen readers). Reveal on scroll: lines fade in, logos rise one after another. Partners and logos in `partnerOrgs` (src/content/partnerships.ts) |
 
 ## Bringing in outside components
 

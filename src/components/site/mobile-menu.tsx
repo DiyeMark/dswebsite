@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, NavArrowDown, Xmark } from "iconoir-react";
 import { buttonVariants } from "@/components/ui/button";
-import { mainNav, resourcesMenu } from "@/content/site";
+import { mainNav, resourcesMenu, workMenu } from "@/content/site";
 import { productGroups, productPath } from "@/content/products";
 
 /**
@@ -45,7 +45,9 @@ export function MobileMenu() {
                             title: g.homeTitle,
                             items: g.items.map((p) => ({ label: p.name.replace(" (TMM)", ""), href: productPath(p) })),
                           }))
-                        : resourcesMenu
+                        : item.menu === "work"
+                          ? workMenu
+                          : resourcesMenu
                       ).map((col) => (
                         <div key={col.title}>
                           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{col.title}</p>
@@ -61,7 +63,7 @@ export function MobileMenu() {
                         </div>
                       ))}
                       <Link href={item.href} className="block font-medium text-primary">
-                        {item.menu === "products" ? "See all products" : "All resources"} →
+                        {item.menu === "products" ? "See all products" : item.menu === "work" ? "See all our work" : "All resources"} →
                       </Link>
                     </div>
                   </details>

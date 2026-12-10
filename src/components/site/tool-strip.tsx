@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChatBubble, Coins } from "iconoir-react";
 import { productGroups, productPath, type Product } from "@/content/products";
-import turumbaLogo from "@/assets/images/products/logos/full/turumba.png";
-import { photos, screens, type Media } from "@/content/media";
+import { toolPosters, type Media } from "@/content/media";
 import { cn } from "@/lib/utils";
 
 type Visual =
@@ -15,23 +13,28 @@ type Visual =
   | { kind: "logo"; tone: "navy" | "gold" | "light"; media: Media };
 
 /**
- * What each tool's card shows. Tools without a screenshot yet get a clean
- * brand-coloured tile with an icon; swap in a screenshot when one exists.
+ * What each tool's card shows: its poster (4:5, like the cards). A tool
+ * without a poster can use a brand-coloured tile with an icon, or its logo.
  */
 const visuals: Record<string, Visual> = {
-  Yotor: { kind: "photo", media: screens.yotorApp },
-  MyFellow: { kind: "photo", media: screens.myfellow },
-  Turumba: { kind: "logo", tone: "light", media: { src: turumbaLogo, alt: "" } },
-  // stand-in: one of our events, until there is a screenshot of the tool
-  "Event management": { kind: "photo", media: photos.campusSummit2026 },
-  EasyGive: { kind: "tile", tone: "gold", icon: Coins },
-  "AI Persona": { kind: "tile", tone: "navy", icon: ChatBubble },
+  Yotor: { kind: "photo", media: toolPosters.yotor },
+  MyFellow: { kind: "photo", media: toolPosters.myfellow },
+  Turumba: { kind: "photo", media: toolPosters.turumba },
+  "Event management": { kind: "photo", media: toolPosters.events },
+  EasyGive: { kind: "photo", media: toolPosters.easygive },
+  Hulentenawi: { kind: "photo", media: toolPosters.hulentenawi },
 };
 
 const equip = productGroups.find((g) => g.id === "equip")?.items ?? [];
-const turumba = productGroups.flatMap((g) => g.items).find((p) => p.name === "Turumba");
-/** The church tools, with Turumba (the messaging platform churches use to follow up) after MyFellow. */
-const tools = turumba ? [...equip.slice(0, 2), turumba, ...equip.slice(2)] : equip;
+const all = productGroups.flatMap((g) => g.items);
+const turumba = all.find((p) => p.name === "Turumba");
+const hulentenawi = all.find((p) => p.name === "Hulentenawi");
+/**
+ * The church tools, with two from other groups: Turumba (the messaging platform
+ * churches use to follow up) after MyFellow, and Hulentenawi (the youth
+ * e-learning app) at the end.
+ */
+const tools = [...equip.slice(0, 2), ...(turumba ? [turumba] : []), ...equip.slice(2), ...(hulentenawi ? [hulentenawi] : [])];
 
 const tileTones = {
   navy: "bg-primary text-primary-foreground",

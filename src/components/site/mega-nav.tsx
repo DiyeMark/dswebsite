@@ -10,6 +10,7 @@ import {
   Calendar,
   ChatBubbleQuestion,
   Church,
+  Code,
   Community,
   Donate,
   Globe,
@@ -18,6 +19,7 @@ import {
   Heart,
   Language,
   LightBulb,
+  Megaphone,
   MessageText,
   OpenBook,
   Plus,
@@ -29,7 +31,7 @@ import {
   SunLight,
   UserLove,
 } from "iconoir-react";
-import { mainNav, resourcesMenu, type MainNavItem } from "@/content/site";
+import { mainNav, resourcesMenu, workMenu, type MainNavItem } from "@/content/site";
 import Image, { type StaticImageData } from "next/image";
 import { productGroups, productPath, type Product } from "@/content/products";
 import { productLogos } from "@/content/product-logos";
@@ -53,7 +55,6 @@ const productIcons: Record<string, Icon> = {
   MyFellow: Community,
   "Event management": Calendar,
   EasyGive: Donate,
-  "AI Persona": Sparks,
   Turumba: Send,
 };
 const resourceIcons: Record<string, Icon> = {
@@ -70,7 +71,7 @@ const resourceIcons: Record<string, Icon> = {
 };
 
 /**
- * Desktop navigation, centred in a frosted glass bar. Products and Resources each have a small
+ * Desktop navigation, centred in a frosted glass bar. Our Work, Products and Resources each have a small
  * square plus button that turns into a cross while its menu is open.
  *
  * The menu is a floating 6px card just under the bar, inside the page margins, laid out like
@@ -209,7 +210,13 @@ export function MegaNav() {
           onMouseEnter={() => open && show(open)}
           className="mega-panel pointer-events-auto grid max-h-[calc(100svh-var(--header-h)-1.5rem)] grid-cols-[15rem_1fr] overflow-y-auto overscroll-contain rounded-md bg-white text-foreground"
         >
-          {shown === "products" ? <ProductsMenu key="products" /> : <ResourcesMenu key="resources" />}
+          {shown === "work" ? (
+            <WorkMenu key="work" />
+          ) : shown === "products" ? (
+            <ProductsMenu key="products" />
+          ) : (
+            <ResourcesMenu key="resources" />
+          )}
         </div>
       </div>
     </nav>
@@ -225,6 +232,47 @@ const STEPS = [
   { id: "grow", marker: "bg-success text-white" },
   { id: "equip", marker: "bg-primary text-white" },
 ] as const;
+
+/** Icons for the Our Work menu rows. */
+const workIcons: Record<string, Icon> = {
+  "Seasonal campaigns": Megaphone,
+  "Case studies": StatsReport,
+  "Gara Missional Bootcamp": GraduationCap,
+  "Campus DS Movement": Community,
+  "Training for churches": Group,
+  Hackathons: Code,
+  "Gara Innovation Hub": LightBulb,
+  "Tools for churches": Church,
+};
+
+function WorkMenu() {
+  return (
+    <>
+      <Intro
+        eyebrow="Our work"
+        line="Content, community and innovation that make disciples."
+        href="/our-work"
+        link="See all our work"
+      />
+      <div className="grid grid-cols-3 divide-x divide-foreground/10">
+        {workMenu.map((col, c) => (
+          <Column key={col.title} title={col.title} step={c}>
+            {col.items.map((it, i) => (
+              <MenuLink
+                key={it.label}
+                href={it.href}
+                icon={workIcons[it.label] ?? Book}
+                title={it.label}
+                description={it.description}
+                d={c + 1 + i}
+              />
+            ))}
+          </Column>
+        ))}
+      </div>
+    </>
+  );
+}
 
 function ProductsMenu() {
   return (

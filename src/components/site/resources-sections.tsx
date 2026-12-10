@@ -3,7 +3,7 @@
 import { useRef, useState, type ComponentType, type SVGProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Book, Calendar, Church, Donate, HeadsetHelp, Leaf, QuestionMark, Reports, Sparks } from "iconoir-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Book, Calendar, Church, Donate, HeadsetHelp, Leaf, QuestionMark, Reports } from "iconoir-react";
 import { productGroups, productPath, type Product } from "@/content/products";
 import { productLogos } from "@/content/product-logos";
 import { photos, posters, type Media } from "@/content/media";
@@ -232,7 +232,7 @@ function PlatformLink({ product: p }: { product: Product }) {
 
 const equipTools = productGroups.find((g) => g.id === "equip")!.items;
 /** Tools without a logo yet get an icon for what they do. */
-const toolIcons: Record<string, Icon> = { "Event management": Calendar, EasyGive: Donate, "AI Persona": Sparks };
+const toolIcons: Record<string, Icon> = { "Event management": Calendar, EasyGive: Donate };
 
 const churchHalves: {
   title: string;
@@ -247,13 +247,13 @@ const churchHalves: {
     title: "Training for churches",
     href: "/for-churches#training",
     media: photos.trainingSession,
-    figure: { value: headlineStats[3].value, label: "Believers trained since 2022" },
+    figure: { value: headlineStats.find((st) => st.label.startsWith("Believers trained"))!.value, label: "Believers trained since 2022" },
     linkLabel: "See the trainings",
     names: trainingPackages.slice(0, 5).map((t) => t.name),
   },
   {
     title: "Tools for churches",
-    href: "/products#equip",
+    href: "/tools",
     media: photos.churchTraining,
     figure: { value: "289", label: "Churches using Yotor" },
     linkLabel: "See the tools",

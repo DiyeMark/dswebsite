@@ -160,7 +160,7 @@ export function WhatWeDoHorizontal() {
             {/* middle: the picture panel */}
             <div className="relative overflow-hidden transition-colors duration-700" style={{ backgroundColor: tone.fill }}>
               {pillars.flatMap((x, i) =>
-                gallery[x.id].slice(0, PER).map(({ media, label }, j) => {
+                gallery[x.id].slice(0, PER).map(({ media, label, position }, j) => {
                   const n = i * PER + j;
                   return (
                     <figure
@@ -181,7 +181,7 @@ export function WhatWeDoHorizontal() {
                         sizes="32vw"
                         placeholder="blur"
                         className="object-cover transition-transform duration-[1200ms]"
-                        style={{ transform: n === step ? "none" : "scale(1.08)", transitionTimingFunction: EASE_OUT }}
+                        style={{ objectPosition: position, transform: n === step ? "none" : "scale(1.08)", transitionTimingFunction: EASE_OUT }}
                       />
                       <figcaption
                         className="absolute inset-x-0 bottom-0 h-20 transition-opacity duration-500"

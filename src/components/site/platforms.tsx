@@ -22,7 +22,9 @@ const STEP_COLOR = ["bg-accent", "bg-warm", "bg-success"];
  * links to its step), and a line that fills as you scroll; on the right, each
  * step's heading stays pinned at the top while its cards scroll under it.
  */
-export function Platforms() {
+export function Platforms({ page = false }: { page?: boolean } = {}) {
+  // on its own page (/platforms) the heading is the page's h1
+  const Heading = page ? "h1" : "h2";
   const listRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
@@ -60,16 +62,16 @@ export function Platforms() {
   }, []);
 
   return (
-    <section aria-labelledby="platforms-title" className="py-20 sm:py-28">
+    <section aria-labelledby="platforms-title" className={page ? "pt-10 pb-20 sm:pt-16 sm:pb-28" : "py-20 sm:py-28"}>
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left: stays in view while the cards scroll */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
               <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-primary/80">Our platforms</p>
-              <h2 id="platforms-title" className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl">
+              <Heading id="platforms-title" className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl">
                 One journey, from a first question to a growing faith
-              </h2>
+              </Heading>
 
               <ol className="mt-10 hidden space-y-1 lg:block">
                 {STEPS.map((st, i) => (
@@ -79,7 +81,7 @@ export function Platforms() {
                       aria-current={i === active ? "step" : undefined}
                       className={cn(
                         "flex items-center gap-3 py-1 text-xl font-semibold transition-colors duration-300 hover:text-foreground",
-                        i === active ? "text-foreground" : "text-foreground/30",
+                        i === active ? "text-foreground" : "text-muted-foreground",
                       )}
                     >
                       <span

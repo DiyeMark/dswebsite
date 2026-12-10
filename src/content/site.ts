@@ -33,16 +33,43 @@ export const site = {
 
 export type NavItem = { label: string; href: string; description?: string };
 /** A top-level nav entry; `menu` turns it into a mega-menu dropdown. */
-export type MainNavItem = NavItem & { menu?: "products" | "resources" };
+export type MainNavItem = NavItem & { menu?: "work" | "products" | "resources" };
 
 export const mainNav: MainNavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Our Work", href: "/our-work" },
+  { label: "Our Work", href: "/our-work", menu: "work" },
   { label: "Products", href: "/products", menu: "products" },
   { label: "Resources", href: "/resources", menu: "resources" },
   { label: "Impact", href: "/impact" },
   { label: "Gara Hub", href: "/gara-hub" },
   { label: "About", href: "/about" },
+];
+
+/** Columns of the Our Work mega menu: the three pillars and the programmes under each. */
+export const workMenu: { title: string; items: NavItem[] }[] = [
+  {
+    title: "Content",
+    items: [
+      { label: "Seasonal campaigns", href: "/our-work#content", description: "Easter, New Year and Christmas outreach" },
+      { label: "Case studies", href: "/impact#case-studies", description: "Campaigns built with the Church" },
+    ],
+  },
+  {
+    title: "Community",
+    items: [
+      { label: "Gara Missional Bootcamp", href: "/our-work/bootcamp", description: "Five weeks of skills and faith" },
+      { label: "Campus DS Movement", href: "/our-work/campus-movement", description: "Student-led teams on 29 campuses" },
+      { label: "Training for churches", href: "/for-churches#training", description: "Digital mission, purity and parenting" },
+    ],
+  },
+  {
+    title: "Innovation",
+    items: [
+      { label: "Hackathons", href: "/our-work/hackathons", description: "#HACKADDIS and campus hackathons" },
+      { label: "Gara Innovation Hub", href: "/gara-hub", description: "Our hub for creators and builders" },
+      { label: "Tools for churches", href: "/tools", description: "Yotor, MyFellow and more" },
+    ],
+  },
 ];
 
 /** Columns of the Resources mega menu. */
@@ -67,7 +94,7 @@ export const resourcesMenu: { title: string; items: NavItem[] }[] = [
     title: "For churches",
     items: [
       { label: "Training for churches", href: "/for-churches#training", description: "Digital mission training packages" },
-      { label: "Tools for churches", href: "/products#equip", description: "Yotor, MyFellow and more" },
+      { label: "Tools for churches", href: "/tools", description: "Yotor, MyFellow and more" },
     ],
   },
 ];
@@ -80,6 +107,8 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Community", href: "/our-work#community" },
       { label: "Innovation", href: "/our-work#innovation" },
       { label: "Products", href: "/products" },
+      { label: "Platforms", href: "/platforms" },
+      { label: "Tools", href: "/tools" },
       { label: "Partnerships", href: "/partnerships" },
     ],
   },

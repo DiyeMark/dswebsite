@@ -45,16 +45,16 @@ export const pillars: Pillar[] = [
       "A multiplying movement of students, churches, professionals and leaders who create content, drive innovation and mobilise digital disciple-makers across Ethiopia and Africa.",
     highlights: [
       {
-        title: "Campus Digital Strategy teams",
+        title: "Campus DS Movement",
         text: "Student-led DS teams across Ethiopian universities run their own campaigns, podcasts and hackathons; the 2026 leaders summit gathered 110 leaders from 29 universities.",
+      },
+      {
+        title: "Gara Missional Bootcamp",
+        text: "Five weeks of media, music and software training with daily devotion; 328 young people trained in three cohorts.",
       },
       {
         title: "Training for churches",
         text: "Digital Mission, Digital Purity, Digital Parenting and more, delivered in churches, campuses and online.",
-      },
-      {
-        title: "Gara Innovation Hub",
-        text: "Our physical community hub in Addis Ababa for developers, creators, influencers and digital missionaries.",
       },
     ],
   },
@@ -72,11 +72,11 @@ export const pillars: Pillar[] = [
       },
       {
         title: "Tools for ministry",
-        text: "MyFellow for campus fellowships, an event management system, EasyGive for giving, and AI Persona for ministry conversations.",
+        text: "MyFellow for campus fellowships, an event management system and EasyGive for giving.",
       },
       {
-        title: "#HACKADDIS and bootcamps",
-        text: "Hackathons and missional bootcamps where young builders create real tools for churches and ministries.",
+        title: "Hackathons",
+        text: "#HACKADDIS and campus hackathons where young builders create tools, films and songs for the Church.",
       },
     ],
   },

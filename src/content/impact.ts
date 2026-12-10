@@ -17,8 +17,9 @@ export type Stat = { value: string; label: string; note?: string };
  */
 export const headlineStats: Stat[] = [
   { value: "163,057,170", label: "Times our gospel content appeared on screens" },
+  { value: "26,459,662", label: "Engagements: likes, shares, comments, clicks and messages" },
   { value: "259,469", label: "People who told us they decided to follow Jesus" },
-  { value: "30,095", label: "People connected to a mentor", note: "2022–2025. The 2026 figure is being verified." },
+  { value: "30,095", label: "People connected to a mentor" },
   { value: "40,970", label: "Believers trained and equipped as digital missionaries" },
 ];
 

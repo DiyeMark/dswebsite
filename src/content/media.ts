@@ -27,6 +27,12 @@ import churchTraining from "@/assets/images/photos/church-training.jpg";
 import trainingSession from "@/assets/images/photos/training-session.jpg";
 import walkingCrowd from "@/assets/images/photos/walking-crowd.jpg";
 import campusRetreat2023 from "@/assets/images/photos/campus-retreat-2023.jpg";
+import bootcampFeb2026 from "@/assets/images/photos/bootcamp-feb-2026.jpg";
+import bootcampFeb2026Group from "@/assets/images/photos/bootcamp-feb-2026-group.jpg";
+import summitWorship2025 from "@/assets/images/photos/summit-worship-2025.jpg";
+import regionalSummit2023 from "@/assets/images/photos/regional-summit-2023.jpg";
+import campusTeam2024 from "@/assets/images/photos/campus-team-2024.jpg";
+import contentHackathon2022 from "@/assets/images/photos/content-hackathon-2022.jpg";
 import regionalSummit2022 from "@/assets/images/photos/regional-summit-2022.jpg";
 
 import easter2026Love from "@/assets/images/campaigns/easter-2026-love.jpg";
@@ -46,6 +52,12 @@ import campusEaster2024Day1 from "@/assets/images/campaigns/campus-easter-2024-d
 import yotorSite from "@/assets/images/products/yotor-site.jpg";
 import yotorApp from "@/assets/images/products/yotor-app.jpg";
 import myfellow from "@/assets/images/products/myfellow.jpg";
+import toolEasyGive from "@/assets/images/tools/easygive.jpg";
+import toolEvents from "@/assets/images/tools/event-management.jpg";
+import toolHulentenawi from "@/assets/images/tools/hulentenawi.jpg";
+import toolMyFellow from "@/assets/images/tools/myfellow.jpg";
+import toolTurumba from "@/assets/images/tools/turumba.jpg";
+import toolYotor from "@/assets/images/tools/yotor.jpg";
 
 export type Media = { src: StaticImageData; alt: string };
 
@@ -76,6 +88,12 @@ export const photos = {
   trainingSession: { src: trainingSession, alt: "A Digital Purity and Digital Parenting training session" },
   walkingCrowd: { src: walkingCrowd, alt: "People walking across a sunlit square" },
   campusRetreat2023: { src: campusRetreat2023, alt: "Campus leaders at the 2023 National DS Campus Leaders Retreat" },
+  bootcampFeb2026: { src: bootcampFeb2026, alt: "The February 2026 cohort of Gara Missional Bootcamp" },
+  bootcampFeb2026Group: { src: bootcampFeb2026Group, alt: "Students and teachers of Gara Missional Bootcamp, February 2026" },
+  summitWorship2025: { src: summitWorship2025, alt: "A student worshipping at the 2025 National Digital Strategy Leaders Summit" },
+  regionalSummit2023: { src: regionalSummit2023, alt: "Campus leaders at the 2023 Northwest regional digital mission summit in Bahir Dar" },
+  campusTeam2024: { src: campusTeam2024, alt: "A campus Digital Strategy team, 2024" },
+  contentHackathon2022: { src: contentHackathon2022, alt: "Staff and associates at the 2022 content hackathon" },
   regionalSummit2022: { src: regionalSummit2022, alt: "Student leaders at the 2022 regional Digital Mission Summit" },
 } satisfies Record<string, Media>;
 
@@ -99,4 +117,14 @@ export const screens = {
   yotorSite: { src: yotorSite, alt: "Yotor website: church management system" },
   yotorApp: { src: yotorApp, alt: "Yotor dashboard for a church" },
   myfellow: { src: myfellow, alt: "MyFellow: find a Christian fellowship on your campus" },
+} satisfies Record<string, Media>;
+
+/** Product posters (4:5, made by the DS design team, Dec 2026): the tool cards and the homepage's Innovation pictures. */
+export const toolPosters = {
+  yotor: { src: toolYotor, alt: "Yotor poster: a church leader smiling at his phone, with the words \"A reliable church management system\" in Amharic" },
+  myfellow: { src: toolMyFellow, alt: "MyFellow poster: a smiling student with a backpack and notebooks, asking in Amharic where you were placed" },
+  turumba: { src: toolTurumba, alt: "Turumba poster: one platform to message, automate and engage, linking Messenger, SMS, Telegram, WhatsApp, Gmail and Trello" },
+  events: { src: toolEvents, alt: "Event management system poster: a smiling audience at a conference" },
+  hulentenawi: { src: toolHulentenawi, alt: "Hulentenawi poster: the app on a phone, to nurture your holistic personal growth with courses, discussion and quizzes; download now" },
+  easygive: { src: toolEasyGive, alt: "EasyGive poster: a hand sowing seeds; every donation empowers a missionary to spread hope and transformation" },
 } satisfies Record<string, Media>;

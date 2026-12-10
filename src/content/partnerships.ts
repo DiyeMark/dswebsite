@@ -2,6 +2,16 @@ import type { StaticImageData } from "next/image";
 import fullGospelLogo from "@/assets/images/partners/full-gospel.png";
 import kaleHiwotLogo from "@/assets/images/partners/kale-hiwot.png";
 import ecfHararLogo from "@/assets/images/partners/ecf-harar.png";
+import cruLogo from "@/assets/images/partners/cru.png";
+import cvLogo from "@/assets/images/partners/cv.png";
+import ecfeLogo from "@/assets/images/partners/ecfe.png";
+import jesusFilmLogo from "@/assets/images/partners/jesusfilm.png";
+import oneHopeLogo from "@/assets/images/partners/onehope.png";
+import worldVisionLogo from "@/assets/images/partners/world-vision.png";
+import compassionLogo from "@/assets/images/partners/compassion.png";
+import ecgbcLogo from "@/assets/images/partners/ecgbc.png";
+import eecmyLogo from "@/assets/images/partners/eecmy.png";
+import mkcLogo from "@/assets/images/partners/mkc.png";
 /**
  * The Partnerships page: digital mission campaigns run with churches.
  * Text and figures come from the case studies (DS reports); this file only
@@ -58,3 +68,28 @@ export const partnerLogos: Partial<Record<string, StaticImageData>> = {
   "Kolfe Kale Hiwot Church": kaleHiwotLogo,
   "Evangelical Church Fellowship of Harar": ecfHararLogo,
 };
+
+/**
+ * The homepage's Partnerships strip: organisations DS works with, in order,
+ * by their proper names. `logo` is a file in src/assets/images/partners
+ * (transparent PNG); without one the strip shows `short` in a navy circle
+ * until the logo arrives. Logos marked "site" were taken from the
+ * organisation's own website header (Dec 2026); swap in official files
+ * from the partners when they send them.
+ */
+export const partnerOrgs: { name: string; short: string; logo?: StaticImageData }[] = [
+  { name: "Cru", short: "Cru", logo: cruLogo }, // site
+  { name: "Compassion International Ethiopia", short: "CIE", logo: compassionLogo },
+  { name: "Ethiopian Kale Heywet Church", short: "EKHC", logo: kaleHiwotLogo },
+  { name: "Ethiopian Full Gospel Believers' Church", short: "EFGBC", logo: fullGospelLogo },
+  { name: "Ethiopian Evangelical Church Mekane Yesus", short: "EECMY", logo: eecmyLogo },
+  { name: "Meserete Kristos Church", short: "MKC", logo: mkcLogo },
+  { name: "Evangelical Churches Fellowship of Ethiopia", short: "ECFE", logo: ecfeLogo }, // site
+  { name: "Ethiopian Council of Gospel Believers' Churches", short: "ECGBC", logo: ecgbcLogo },
+  { name: "World Vision Ethiopia", short: "WV", logo: worldVisionLogo }, // site
+  { name: "CV (Christian Vision)", short: "CV", logo: cvLogo }, // site
+  { name: "Jesus Film Project", short: "JFP", logo: jesusFilmLogo }, // site
+  { name: "OneHope", short: "OH", logo: oneHopeLogo }, // site
+  // TODO: CDTRC's full name and logo
+  { name: "CDTRC", short: "CDTRC" },
+];

@@ -14,7 +14,9 @@ export function Header() {
   return (
     <HeaderShell>
       <Container className="site-header-bar grid h-16 grid-cols-[1fr_auto] items-center gap-6 lg:h-20 xl:grid-cols-[1fr_auto_1fr]">
-        <div className="justify-self-start">
+        {/* Past the hero the logo slides away while scrolling down (it would sit on top of
+            the content) and comes back on the way up; keyboard focus always shows it. */}
+        <div className="justify-self-start transition-[opacity,translate] duration-300 ease-out group-data-[logo-hidden=true]/header:pointer-events-none group-data-[logo-hidden=true]/header:-translate-y-3 group-data-[logo-hidden=true]/header:opacity-0 group-data-[logo-hidden=true]/header:focus-within:pointer-events-auto group-data-[logo-hidden=true]/header:focus-within:translate-y-0 group-data-[logo-hidden=true]/header:focus-within:opacity-100 motion-reduce:transition-none">
           <Logo />
         </div>
         <MegaNav />

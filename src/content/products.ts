@@ -154,12 +154,6 @@ export const productGroups: ProductGroup[] = [
         description: "Give to missionaries and ministry projects through trusted local payment systems.",
         status: "Live",
       },
-      {
-        name: "AI Persona",
-        tagline: "AI conversations for ministry",
-        description: "Custom AI personas that help ministries share content and respond to people across channels.",
-        status: "Live",
-      },
     ],
   },
 ];

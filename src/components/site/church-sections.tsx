@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "iconoir-react";
 import { trainingPackages } from "@/content/training";
-import { screens } from "@/content/media";
+import { toolPosters } from "@/content/media";
 import { site } from "@/content/site";
 import { Container } from "./container";
 import { CountUp, EASE_IN_OUT, EASE_OUT, MaskWords, Rise, useInView } from "./motion";
@@ -181,19 +181,20 @@ export function YotorBand() {
 
           <div className="lg:col-span-7">
             <div
-              className="relative aspect-[16/10] overflow-hidden rounded-md bg-white/10"
+              // the Yotor poster, whole (4:5), beside the words
+              className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-md bg-white/10 lg:mr-0"
               style={{
                 clipPath: shown ? "inset(0 0 0 0 round 6px)" : "inset(0 0 0 100% round 6px)",
                 transition: `clip-path 1100ms ${EASE_IN_OUT} 200ms`,
               }}
             >
               <Image
-                src={screens.yotorApp.src}
-                alt={screens.yotorApp.alt}
+                src={toolPosters.yotor.src}
+                alt={toolPosters.yotor.alt}
                 fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
+                sizes="(min-width: 1024px) 28rem, 100vw"
                 placeholder="blur"
-                className="object-cover object-top transition-transform duration-[1400ms]"
+                className="object-cover transition-transform duration-[1400ms]"
                 style={{ transform: shown ? "none" : "scale(1.1)", transitionTimingFunction: EASE_OUT, transitionDelay: "200ms" }}
               />
             </div>

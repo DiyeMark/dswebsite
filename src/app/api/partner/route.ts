@@ -2,6 +2,8 @@ import { segments, type SegmentId } from "@/content/partner";
 
 /**
  * Partner enquiries. Validates, drops spam (honeypot), then notifies the right team.
+ * Two forms post here: the simple one on /partner (form: "simple": name, email,
+ * phone and the way they chose) and the older two-step one kept on /partner/old.
  * Every channel is optional and configured with environment variables (see .env.example):
  *  - Email via Resend's REST API (no SDK dependency)
  *  - A shared Google Sheet via an Apps Script web-app URL
@@ -32,7 +34,10 @@ export async function POST(request: Request) {
   // Honeypot: pretend success so bots learn nothing.
   if (clip(body.website)) return Response.json({ ok: true });
 
-  const segment = segments.find((s) => s.id === body.segment);
+  // the simple form names the way by its title; "Something else" has no segment
+  const way = clip(body.way, 120);
+  const simple = body.form === "simple";
+  const segment = simple ? segments.find((s) => s.title === way) : segments.find((s) => s.id === body.segment);
   const entry = {
     segment: segment?.id ?? "",
     name: clip(body.name, 120),
@@ -47,26 +52,34 @@ export async function POST(request: Request) {
     receivedAt: new Date().toISOString(),
   };
 
-  if (!segment) return Response.json({ ok: false, error: "Please choose how you would like to partner." }, { status: 400 });
-  if (!entry.name || !entry.message) return Response.json({ ok: false, error: "Please add your name and a message." }, { status: 400 });
+  if (simple) {
+    if (!way) return Response.json({ ok: false, error: "Please choose how you would like to partner." }, { status: 400 });
+    if (!entry.name) return Response.json({ ok: false, error: "Please add your name." }, { status: 400 });
+    if (!entry.phone) return Response.json({ ok: false, error: "Please add your phone number." }, { status: 400 });
+  } else {
+    if (!segment) return Response.json({ ok: false, error: "Please choose how you would like to partner." }, { status: 400 });
+    if (!entry.name || !entry.message) return Response.json({ ok: false, error: "Please add your name and a message." }, { status: 400 });
+    if (!entry.consent) return Response.json({ ok: false, error: "Please tick the consent box." }, { status: 400 });
+  }
   if (!isEmail(entry.email)) return Response.json({ ok: false, error: "Please enter a valid email address." }, { status: 400 });
-  if (!entry.consent) return Response.json({ ok: false, error: "Please tick the consent box." }, { status: 400 });
+
+  const title = segment?.title ?? way;
+  const routedTo = segment?.routedTo ?? "DS Leadership";
 
   const summary = [
-    `New partner enquiry — ${segment.title}`,
-    `Routed to: ${segment.routedTo}`,
+    `New partner enquiry — ${title}`,
+    `Routed to: ${routedTo}`,
     `Name: ${entry.name}`,
     `Organisation / role: ${entry.organisation || "—"}`,
     `Email: ${entry.email}`,
     `Phone or Telegram: ${entry.phone || "—"}`,
-    `${segment.interestLabel}: ${entry.interest || "—"}`,
-    "",
-    entry.message,
+    ...(segment && !simple ? [`${segment.interestLabel}: ${entry.interest || "—"}`] : []),
+    ...(entry.message ? ["", entry.message] : []),
   ].join("\n");
 
   const tasks: Promise<unknown>[] = [];
 
-  const to = process.env[ROUTE_ENV[segment.id]] ?? process.env.PARTNER_EMAIL_DEFAULT;
+  const to = (segment && process.env[ROUTE_ENV[segment.id]]) || process.env.PARTNER_EMAIL_DEFAULT;
   if (process.env.RESEND_API_KEY && to) {
     tasks.push(
       fetch("https://api.resend.com/emails", {
@@ -76,7 +89,7 @@ export async function POST(request: Request) {
           from: process.env.PARTNER_EMAIL_FROM ?? "DS Ethiopia <noreply@dsethiopia.org>",
           to: to.split(",").map((s) => s.trim()),
           reply_to: entry.email,
-          subject: `Partner enquiry: ${segment.title} — ${entry.name}`,
+          subject: `Partner enquiry: ${title} — ${entry.name}`,
           text: summary,
         }),
       }),
@@ -88,7 +101,7 @@ export async function POST(request: Request) {
       fetch(process.env.GOOGLE_SHEETS_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...entry, routedTo: segment.routedTo, status: "New" }),
+        body: JSON.stringify({ ...entry, way: title, routedTo, status: "New" }),
       }),
     );
   }

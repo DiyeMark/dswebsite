@@ -17,6 +17,8 @@ import { usePathname } from "next/navigation";
  * the left, navy on the right) gets a navy logo and a light menu. Over dark sections, as
  * opposed to the hero photo, the glass bar is tinted navy (data-deep) so its white text also
  * reads where part of it crosses something light.
+ * Below the hero the logo hides while scrolling down and returns on the way up
+ * (data-logo-hidden); the menu and buttons always stay.
  */
 
 /** Perceived lightness, 0..1, of any CSS colour; null if it is mostly transparent.
@@ -59,15 +61,17 @@ export const useSetMenuOpen = () => useContext(MenuOpenContext);
 export function HeaderShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   // pages whose top is a dark full-screen stage (light header text over it)
-  const isHome = ["/", "/partnerships", "/about", "/gara-hub", "/our-work", "/impact", "/for-churches"].includes(pathname);
+  const isHome = ["/", "/partnerships", "/about", "/gara-hub", "/our-work", "/our-work/bootcamp", "/our-work/hackathons", "/impact", "/for-churches"].includes(pathname);
   const [atTop, setAtTop] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [overHero, setOverHero] = useState(false);
   const [overDark, setOverDark] = useState(false);
   const [logoOnDark, setLogoOnDark] = useState(false);
+  const [logoHidden, setLogoHidden] = useState(false);
 
   useEffect(() => {
     let frame = 0;
+    let lastY = window.scrollY;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -86,6 +90,13 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         const hits = [left, darkAt(w * 0.5, 40), darkAt(w * 0.88, 40)].filter(Boolean).length;
         setOverDark(y > 8 && hits >= 2);
         setLogoOnDark(y > 8 && left);
+        // the hero: the homepage photo, or the first screen of any other page
+        const heroEnd = after ? after.getBoundingClientRect().top + y - 80 : window.innerHeight * 0.6;
+        // a few pixels of slack so a trackpad's jitter doesn't make it flicker
+        if (y < heroEnd) setLogoHidden(false);
+        else if (y > lastY + 4) setLogoHidden(true);
+        else if (y < lastY - 4) setLogoHidden(false);
+        if (Math.abs(y - lastY) > 4 || y < heroEnd) lastY = y;
       });
     };
     onScroll();
@@ -104,6 +115,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
       data-overlay={onHero || overDark || menuOpen}
       data-deep={overDark && !onHero && !menuOpen}
       data-logo-light={onHero || logoOnDark || menuOpen}
+      data-logo-hidden={logoHidden && !menuOpen}
       data-float={!menuOpen && !atTop && !(isHome && overHero) && !overDark}
       className={
         "group/header fixed inset-x-0 top-0 z-40 text-foreground data-[overlay=true]:text-white"

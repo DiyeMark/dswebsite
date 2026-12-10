@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { ComponentType, SVGProps } from "react";
-import { ArrowDown, ArrowUpRight, Calendar, ChatBubble, Coins } from "iconoir-react";
+import { ArrowDown, ArrowUpRight, Calendar, Coins } from "iconoir-react";
 import { productGroups, productSlug, type Product, type ProductGroup } from "@/content/products";
 import { productLogos } from "@/content/product-logos";
 import { Container } from "./container";
@@ -25,7 +25,6 @@ const TONE: Record<GroupId, { band: string; pattern: string; ink: string; soft: 
 const FALLBACK: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   "Event management": Calendar,
   EasyGive: Coins,
-  "AI Persona": ChatBubble,
 };
 
 const group = (id: GroupId) => productGroups.find((g) => g.id === id)!;

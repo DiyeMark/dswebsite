@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "iconoir-react";
 import { pillars, type Pillar } from "@/content/work";
 import { pillarStats } from "@/content/impact";
-import { photos, posters, screens, type Media } from "@/content/media";
+import { photos, posters, toolPosters, type Media } from "@/content/media";
 import { Container } from "./container";
 import { CountUp, EASE_IN_OUT, EASE_OUT, MaskWords, Rise, useInView } from "./motion";
 import { cn } from "@/lib/utils";
@@ -72,21 +72,21 @@ export function Funnel() {
 /* ------------------------------------------------------------------ */
 
 /** A short line and a picture for each highlight (the full text lives in work.ts). */
-const DETAIL: Record<Pillar["id"], { short: string; media: Media }[]> = {
+const DETAIL: Record<Pillar["id"], { short: string; media: Media; href: string }[]> = {
   content: [
-    { short: "Short outreaches at Easter, Christmas and New Year, with churches and artists.", media: posters.easter2026Love },
-    { short: "Tesfa, HabeshaStudent, EveryBarataa and EveryStudent, every day.", media: posters.christmas2025Joy },
-    { short: "Mentors walk with people; Addis Hiwot helps new believers start.", media: posters.campusChristmasHope },
+    { short: "Short outreaches at Easter, Christmas and New Year, with churches and artists.", media: posters.easter2026Love, href: "/impact#case-studies" },
+    { short: "Tesfa, HabeshaStudent, EveryBarataa and EveryStudent, every day.", media: posters.christmas2025Joy, href: "/products#share" },
+    { short: "Mentors walk with people; Addis Hiwot helps new believers start.", media: posters.campusChristmasHope, href: "/resources#walk" },
   ],
   community: [
-    { short: "Student teams on campuses across Ethiopia run their own outreach.", media: photos.campusSummit2026 },
-    { short: "Digital Mission, Purity and Parenting, in churches and online.", media: photos.trainingSession },
-    { short: "Our hub in Addis Ababa for builders, creators and missionaries.", media: photos.garaSign },
+    { short: "Student-led teams on 29 campuses run their own outreach.", media: photos.campusSummit2026, href: "/our-work/campus-movement" },
+    { short: "Five weeks of skills and faith; 328 young people in three cohorts.", media: photos.bootcampClosing2026, href: "/our-work/bootcamp" },
+    { short: "Digital Mission, Purity and Parenting, in churches and online.", media: photos.trainingSession, href: "/for-churches" },
   ],
   innovation: [
-    { short: "Church management, now used by 289 churches.", media: screens.yotorApp },
-    { short: "MyFellow, event tools, EasyGive and AI Persona.", media: screens.myfellow },
-    { short: "Young builders create real tools for the Church.", media: photos.hackaddis2024 },
+    { short: "Church management, now used by 289 churches.", media: toolPosters.yotor, href: "/products#yotor" },
+    { short: "MyFellow, event tools and EasyGive.", media: toolPosters.myfellow, href: "/tools" },
+    { short: "#HACKADDIS and campus hackathons build tools, films and songs.", media: photos.hackaddis2024, href: "/our-work/hackathons" },
   ],
 };
 
@@ -139,9 +139,11 @@ function PillarSection({ pillar: p, index }: { pillar: Pillar; index: number }) 
           {p.highlights.map((h, i) => {
             const d = DETAIL[p.id][i];
             return (
-              <li key={h.title} className="flex flex-col">
+              <li key={h.title}>
+                <Link href={d.href} className="group flex flex-col">
                 <div
-                  className="relative aspect-[4/3] overflow-hidden rounded-md bg-black/10"
+                  // Innovation's cards are 4:5, the shape of the product posters, so their words show whole
+                  className={cn("relative overflow-hidden rounded-md bg-black/10", p.id === "innovation" ? "aspect-[4/5]" : "aspect-[4/3]")}
                   style={{
                     clipPath: cardsShown ? "inset(0 0 0 0 round 6px)" : "inset(100% 0 0 0 round 6px)",
                     transition: `clip-path 1000ms ${EASE_IN_OUT} ${i * 140}ms`,
@@ -153,14 +155,18 @@ function PillarSection({ pillar: p, index }: { pillar: Pillar; index: number }) 
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                     placeholder="blur"
-                    className="object-cover object-[center_30%] transition-transform duration-[1400ms]"
+                    className="object-cover object-[center_30%] transition-transform duration-[1400ms] group-hover:scale-105"
                     style={{ transform: cardsShown ? "none" : "scale(1.15)", transitionTimingFunction: EASE_OUT, transitionDelay: `${i * 140}ms` }}
                   />
                 </div>
                 <Rise show={cardsShown} delay={300 + i * 140}>
                   <h3 className="mt-5 text-2xl leading-tight font-semibold">{h.title}</h3>
                   <p className={cn("mt-2", tone.soft)}>{d.short}</p>
+                  <span className={cn("mt-4 inline-flex items-center gap-1.5 font-semibold", p.id === "innovation" ? "text-accent" : "text-primary")}>
+                    See more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </span>
                 </Rise>
+                </Link>
               </li>
             );
           })}
