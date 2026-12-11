@@ -92,6 +92,7 @@ Easing: `EASE_OUT` `cubic-bezier(0.22, 1, 0.36, 1)` for things arriving; `EASE_I
 | Figures band | `GaraFigures` | Four joined cells on grey, blue numbers count up |
 | Quote on navy | `GaraQuote` | Gold quote mark, words rise from masks, gold caption |
 | Closing band | `CtaBand` | Verse or call to action over the hills, fading into the footer |
+| Footer | `Footer` | Black, revealed behind the closing band. Logo; menus (Our work, Get involved, Connect, then Contact us: office linked to the map, contact person and email); Partner with us (gold) with Give (outline) under it. Bottom row: © left, Back to top right. Normal capitals (first letter of each label), not all lowercase. Office and contact live in `site.contact` |
 | Products hero | `ProductsHero` | Two-line title beside a journey map: a dashed route draws through three coloured stops, product logos pop in around them and float |
 | Colour bands | `ProductGroupBand` | One full-width band per journey step (gold, terracotta, green, navy): huge number rising from a mask, sticky title left, joined white product cards right with a "Visit" pill |
 | Doors hero | `ResourcesHero` | Two-line title beside "Which sounds like you?": coloured pill links, one per need, slide in and jump to their part of the page |
@@ -115,7 +116,7 @@ Easing: `EASE_OUT` `cubic-bezier(0.22, 1, 0.36, 1)` for things arriving; `EASE_I
 | Custom dropdown | `Listbox` (`ui/listbox.tsx`) | Replaces native selects: starts empty with a placeholder, soft panel, check on the chosen option, full keyboard support |
 | Choose-then-form | `PartnerForm` (old, kept at `/partner/old`) | Four cards in one band (hover turns navy); the thank-you check draws itself |
 | Simple form | `PartnerSimpleForm` (`/partner`) | One grey card: name, email, phone, how they would like to partner (a list; `/partner#church` etc. picks it), Send; then a thank-you with their first name and a gold check that pops |
-| Logo grid | `PartnerLogos` (homepage, "Partnerships") | Cells divided by thin lines (`foreground/10`), no dots or tiles; the section label sits above the grid, outside the lines. 2 across on phones, 3 on tablets, 4 on desktop; empty cells finish the last row. Logos black and white (initials in a black circle until a logo file arrives); on hover the cell turns `#f4f4f4`, the logo takes its colour and the name appears at the bottom (always there for screen readers). Reveal on scroll: lines fade in, logos rise one after another. Partners and logos in `partnerOrgs` (src/content/partnerships.ts) |
+| Logo grid | `PartnerLogos` (homepage, "Partnerships") | Logos in colour on white, open grid with no lines or tiles; the section label above. 2 across on phones, 3 on tablets, 4 on desktop; last row centred. On hover four navy 90° corner marks close in around the logo and the name appears under it (always there for screen readers). Initials in a navy circle until a logo file arrives. Reveal on scroll: logos rise one after another. Partners and logos in `partnerOrgs` (src/content/partnerships.ts) |
 
 ## Bringing in outside components
 

@@ -18,7 +18,9 @@ import { usePathname } from "next/navigation";
  * opposed to the hero photo, the glass bar is tinted navy (data-deep) so its white text also
  * reads where part of it crosses something light.
  * Below the hero the logo hides while scrolling down and returns on the way up
- * (data-logo-hidden); the menu and buttons always stay.
+ * (data-logo-hidden); the menu and buttons always stay. Inside a full-screen
+ * section marked data-hide-header the whole bar slides away until the reader
+ * scrolls up (data-hidden); keyboard focus always brings it back.
  */
 
 /** Perceived lightness, 0..1, of any CSS colour; null if it is mostly transparent.
@@ -68,10 +70,12 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
   const [overDark, setOverDark] = useState(false);
   const [logoOnDark, setLogoOnDark] = useState(false);
   const [logoHidden, setLogoHidden] = useState(false);
+  const [barHidden, setBarHidden] = useState(false);
 
   useEffect(() => {
     let frame = 0;
     let lastY = window.scrollY;
+    let goingUp = false;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -96,6 +100,14 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         if (y < heroEnd) setLogoHidden(false);
         else if (y > lastY + 4) setLogoHidden(true);
         else if (y < lastY - 4) setLogoHidden(false);
+        if (y > lastY + 4) goingUp = false;
+        else if (y < lastY - 4) goingUp = true;
+        // a full-screen section filling the top of the window: no bar unless scrolling up
+        const immersive = [...document.querySelectorAll("[data-hide-header]")].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= 1 && r.bottom > 80;
+        });
+        setBarHidden(immersive && y > 8 && !goingUp);
         if (Math.abs(y - lastY) > 4 || y < heroEnd) lastY = y;
       });
     };
@@ -117,8 +129,9 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
       data-logo-light={onHero || logoOnDark || menuOpen}
       data-logo-hidden={logoHidden && !menuOpen}
       data-float={!menuOpen && !atTop && !(isHome && overHero) && !overDark}
+      data-hidden={barHidden && !menuOpen}
       className={
-        "group/header fixed inset-x-0 top-0 z-40 text-foreground data-[overlay=true]:text-white"
+        "group/header fixed inset-x-0 top-0 z-40 text-foreground transition-transform duration-300 ease-out focus-within:translate-y-0 data-[hidden=true]:-translate-y-[calc(100%+1.5rem)] data-[overlay=true]:text-white motion-reduce:transition-none"
       }
     >
       <MenuOpenContext.Provider value={setMenuOpen}>{children}</MenuOpenContext.Provider>

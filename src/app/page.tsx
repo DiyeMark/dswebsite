@@ -144,11 +144,11 @@ export default function HomePage() {
         {/* Movements: words scroll on the left, a coloured photo panel stays put on the right */}
         <MovementsSplit />
 
+        {/* Partnerships: the organisations we work with, as a grid of logos */}
+        <PartnerLogos />
+
         {/* Church partnerships: photo background, text left, three cards bottom right; a card opens full size */}
         <PartnershipShowcase items={partnerships} />
-
-        {/* Partnerships: the organisations we work with, as a strip of logos */}
-        <PartnerLogos />
 
         {/* Reports as books: pull one out, click the cover to read the PDF */}
         <Reveal>

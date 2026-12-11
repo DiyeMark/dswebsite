@@ -34,7 +34,7 @@ export const campaigns: Campaign[] = [
       { label: "Engaged", value: "382,964" },
       { label: "Mentor requests", value: "197" },
     ],
-    poster: posters.easter2026Love,
+    poster: posters.easter2026LoveSquare,
   },
   {
     name: "Tesfa Christmas",
@@ -48,7 +48,7 @@ export const campaigns: Campaign[] = [
       { label: "Engaged", value: "215,398" },
       { label: "Messages to mentors", value: "1,864" },
     ],
-    poster: posters.christmas2025Joy,
+    poster: posters.christmas2025Day8,
   },
   {
     name: "Ya Mesih",
@@ -63,21 +63,7 @@ export const campaigns: Campaign[] = [
       { label: "Engaged", value: "507,968" },
       { label: "Mentor requests", value: "250" },
     ],
-    poster: posters.easter2025Yamesih,
-  },
-  {
-    name: "Campus Easter",
-    hashtag: "#የተሰቀለው",
-    meaning: "The one who was crucified",
-    when: "Easter 2024",
-    dates: "20 April – 5 May, 16 days",
-    description: "Students from 15 campus fellowships shared the Easter story online for sixteen days, led by our campus Digital Strategy teams.",
-    stats: [
-      { label: "Impressions", value: "603K" },
-      { label: "Campus fellowships", value: "15" },
-      { label: "Mentor requests", value: "297" },
-    ],
-    poster: posters.campusEaster2024,
+    poster: posters.easter2025YamesihField,
   },
   {
     name: "Campus Christmas",
@@ -91,7 +77,7 @@ export const campaigns: Campaign[] = [
       { label: "Engaged", value: "54,476" },
       { label: "Mentor requests", value: "250" },
     ],
-    poster: posters.campusChristmasHope,
+    poster: posters.campusChristmasSavior,
   },
   {
     name: "Misikr Negn",

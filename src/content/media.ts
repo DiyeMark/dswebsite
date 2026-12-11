@@ -36,17 +36,23 @@ import contentHackathon2022 from "@/assets/images/photos/content-hackathon-2022.
 import regionalSummit2022 from "@/assets/images/photos/regional-summit-2022.jpg";
 
 import easter2026Love from "@/assets/images/campaigns/easter-2026-love.jpg";
+import easter2026LoveSquare from "@/assets/images/campaigns/easter-2026-love-square.jpg";
 import easter2026Risen from "@/assets/images/campaigns/easter-2026-risen.jpg";
 import easter2026Finished from "@/assets/images/campaigns/easter-2026-finished.jpg";
 import easter2025Yamesih from "@/assets/images/campaigns/easter-2025-yamesih.jpg";
+import easter2025YamesihCross from "@/assets/images/campaigns/easter-2025-yamesih-cross.jpg";
+import easter2025YamesihField from "@/assets/images/campaigns/easter-2025-yamesih-field.jpg";
 import easter2025Crown from "@/assets/images/campaigns/easter-2025-crown.jpg";
 import christmas2025Joy from "@/assets/images/campaigns/christmas-2025-joy.jpg";
+import christmas2025Day8 from "@/assets/images/campaigns/christmas-2025-day8.jpg";
 import christmasWord from "@/assets/images/campaigns/christmas-word-became-flesh.jpg";
 import hopePsalm23 from "@/assets/images/campaigns/hope-psalm-23.jpg";
 import christmas2025Light from "@/assets/images/campaigns/christmas-2025-light.jpg";
 import campusChristmasHope from "@/assets/images/campaigns/campus-christmas-hope.jpg";
+import campusChristmasSavior from "@/assets/images/campaigns/campus-christmas-savior.jpg";
 import campusEaster2024 from "@/assets/images/campaigns/campus-easter-2024.jpg";
 import misikrNegn2023 from "@/assets/images/campaigns/misikr-negn-2023.jpg";
+import jesusLovesEveryoneDay19 from "@/assets/images/campaigns/jesus-loves-everyone-day19.jpg";
 import campusEaster2024Day1 from "@/assets/images/campaigns/campus-easter-2024-day1.jpg";
 
 import yotorSite from "@/assets/images/products/yotor-site.jpg";
@@ -66,7 +72,6 @@ export const heroSlides = () => [
   photos.hero,
   { src: heroSummitPrayer2025, alt: photos.summitPrayer2025.alt },
   photos.garaBootcamp2026,
-  photos.hackaddis2025,
 ];
 
 export const photos = {
@@ -101,15 +106,22 @@ export const posters = {
   christmasWord: { src: christmasWord, alt: "Tesfa Christmas poster: the Word became flesh, John 1:14, over the nativity" },
   hopePsalm23: { src: hopePsalm23, alt: "Tesfa poster: He restores my soul, Psalm 23, over a shepherd with sheep" },
   easter2026Love: { src: easter2026Love, alt: "Tesfa Easter 2026 poster: Love written in blood" },
+  easter2026LoveSquare: { src: easter2026LoveSquare, alt: "Tesfa Easter 2026 poster: Love written in blood, in white Amharic lettering on an orange sun over a red crowd" },
   easter2026Risen: { src: easter2026Risen, alt: "Tesfa Easter 2026 poster: He is risen" },
   easter2026Finished: { src: easter2026Finished, alt: "Tesfa Easter 2026 poster: It is finished" },
   easter2025Yamesih: { src: easter2025Yamesih, alt: "Ya Mesih Easter 2025 campaign poster" },
+  easter2025YamesihCross: { src: easter2025YamesihCross, alt: "Ya Mesih Easter 2025 campaign artwork: Jesus carrying the cross, crowned with thorns, beside the red Ya Mesih lettering" },
+  // TODO: 497 px screenshot from the 2025 report; swap for the original photo when found
+  easter2025YamesihField: { src: easter2025YamesihField, alt: "Ya Mesih Easter missional campaign: a woman in white with a colourful shawl standing in a golden field" },
   easter2025Crown: { src: easter2025Crown, alt: "Ya Mesih Easter 2025 poster with crown of thorns" },
   christmas2025Joy: { src: christmas2025Joy, alt: "Tesfa Christmas 2025 poster: Joy to the World" },
+  christmas2025Day8: { src: christmas2025Day8, alt: "Tesfa Christmas poster, day 8: a child's hand held in Jesus' hand under the words Everlasting Father (Isaiah 9:6)" },
   christmas2025Light: { src: christmas2025Light, alt: "Tesfa Christmas 2025 campaign poster" },
   campusChristmasHope: { src: campusChristmasHope, alt: "Campus Christmas poster: Hope is born" },
+  campusChristmasSavior: { src: campusChristmasSavior, alt: "Christmas poster: Mary and Joseph kneeling by the baby Jesus in the manger, under the words Saviour from sin (Matthew 1:21)" },
   campusEaster2024: { src: campusEaster2024, alt: "Campus Easter 2024 #16DaysChallenge poster: Sin defeated" },
   misikrNegn2023: { src: misikrNegn2023, alt: "Misikr Negn 2023 campaign poster: I am a witness" },
+  jesusLovesEveryone: { src: jesusLovesEveryoneDay19, alt: "Jesus Loves Everyone campaign poster, day 19: a man on a hilltop at sunset under the words The Saviour who loves you" },
   campusEaster2024Day1: { src: campusEaster2024Day1, alt: "Campus Easter 2024 day one poster" },
 } satisfies Record<string, Media>;
 

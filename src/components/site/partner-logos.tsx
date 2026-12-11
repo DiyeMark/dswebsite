@@ -2,25 +2,26 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 import { Container } from "./container";
 import { partnerOrgs } from "@/content/partnerships";
 
-/** Columns at each width: phones, tablets (sm), desktop (lg). */
-const COLS = [2, 3, 4] as const;
-const BP = ["", "sm:", "lg:"] as const;
+/** The four corner marks drawn around a logo on hover: position and which two sides. */
+const CORNERS = [
+  "top-0 left-0 border-t-2 border-l-2 -translate-x-1.5 -translate-y-1.5",
+  "top-0 right-0 border-t-2 border-r-2 translate-x-1.5 -translate-y-1.5",
+  "bottom-0 left-0 border-b-2 border-l-2 -translate-x-1.5 translate-y-1.5",
+  "bottom-0 right-0 border-b-2 border-r-2 translate-x-1.5 translate-y-1.5",
+];
 
 /**
- * Partnerships: a grid of logos divided by thin lines, with the section's
- * label above it. Logos are black and white and take their colour
- * (on a light grey cell) under the pointer, where the name also appears;
- * screen readers always get the name. Empty cells finish the last row so the
- * lines run to the edge. When the section scrolls into view the lines fade in
- * and the logos rise one after another. Partners and logos live in
- * `partnerOrgs` (src/content/partnerships.ts).
+ * Partnerships: the logos, in colour, in an open grid (no lines). Under the
+ * pointer four 90° corner marks close in around the logo and its name
+ * appears; screen readers always get the name. When the section scrolls into
+ * view the logos rise one after another. The last row is centred. Partners and
+ * logos live in `partnerOrgs` (src/content/partnerships.ts).
  */
 export function PartnerLogos() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLUListElement>(null);
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -40,64 +41,53 @@ export function PartnerLogos() {
     return () => io.disconnect();
   }, []);
 
-  const n = partnerOrgs.length;
-  // empty cells that finish the last row, for each column count
-  const fill = COLS.map((c) => (c - (n % c)) % c);
-  const fillers = Array.from({ length: Math.max(...fill) }, (_, k) =>
-    COLS.map((_, b) => `${BP[b]}${k < fill[b] ? "block" : "hidden"}`).join(" "),
-  );
-
   return (
     <section aria-labelledby="partners-title" className="py-20 sm:py-28">
       <Container>
         <h2 id="partners-title" className="text-sm font-semibold tracking-[0.14em] text-primary/80 uppercase">
           Partnerships
         </h2>
-        <div
-          ref={ref}
-          data-shown={shown}
-          className="group/pl mt-8 grid grid-cols-2 border-t border-l border-foreground/10 transition-[border-color] duration-700 data-[shown=false]:border-transparent sm:grid-cols-3 lg:grid-cols-4"
-        >
-          <ul className="contents">
-            {partnerOrgs.map((p, i) => (
-              <li
-                key={p.name}
-                className={cn(CELL, "group relative grid place-items-center px-6 transition-colors duration-300 hover:bg-muted")}
-                style={{ "--d": `${120 + i * 60}ms` } as React.CSSProperties}
-              >
-                <span className="flex h-full w-full items-center justify-center transition-[opacity,translate,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=false]/pl:translate-y-6 group-data-[shown=false]/pl:opacity-0 motion-reduce:transition-none [transition-delay:var(--d)]">
-                  {p.logo ? (
-                    <Image
-                      src={p.logo}
-                      alt=""
-                      sizes="(min-width: 1024px) 240px, 40vw"
-                      className="max-h-16 w-auto max-w-[75%] object-contain grayscale transition-[filter] duration-300 group-hover:grayscale-0 sm:max-h-20 lg:max-h-24"
-                    />
-                  ) : (
-                    <span
-                      aria-hidden
-                      className="grid size-16 place-items-center rounded-full bg-foreground text-xs font-bold tracking-wide text-background transition-colors duration-300 group-hover:bg-primary sm:size-20 lg:size-24 lg:text-sm"
-                    >
-                      {p.short}
-                    </span>
-                  )}
-                </span>
-                {/* hidden until hover; always read by screen readers */}
-                <span className="absolute inset-x-3 bottom-3 text-center text-xs leading-snug font-medium text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none">
-                  {p.name}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {fillers.map((vis, k) => (
-            <div key={k} aria-hidden className={cn(CELL, vis)} />
+        <ul ref={ref} data-shown={shown} className="group/pl mt-8 flex flex-wrap justify-center">
+          {partnerOrgs.map((p, i) => (
+            <li
+              key={p.name}
+              className="group relative grid h-36 w-1/2 place-items-center px-6 sm:h-44 sm:w-1/3 lg:h-48 lg:w-1/4"
+              style={{ "--d": `${120 + i * 60}ms` } as React.CSSProperties}
+            >
+              {/* corner marks, closing in on hover */}
+              <span aria-hidden className="pointer-events-none absolute inset-3 sm:inset-4">
+                {CORNERS.map((c) => (
+                  <span
+                    key={c}
+                    className={`absolute size-4 border-primary opacity-0 transition-[opacity,translate] duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none ${c}`}
+                  />
+                ))}
+              </span>
+              <span className="flex h-full w-full items-center justify-center pb-5 transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [transition-delay:var(--d)] group-data-[shown=false]/pl:translate-y-6 group-data-[shown=false]/pl:opacity-0 motion-reduce:transition-none">
+                {p.logo ? (
+                  <Image
+                    src={p.logo}
+                    alt=""
+                    sizes="(min-width: 1024px) 240px, 40vw"
+                    className="max-h-16 w-auto max-w-[75%] object-contain transition-transform duration-300 group-hover:scale-[1.04] sm:max-h-20 lg:max-h-24"
+                  />
+                ) : (
+                  <span
+                    aria-hidden
+                    className="grid size-16 place-items-center rounded-full bg-primary text-xs font-bold tracking-wide text-primary-foreground sm:size-20 lg:size-24 lg:text-sm"
+                  >
+                    {p.short}
+                  </span>
+                )}
+              </span>
+              {/* hidden until hover; always read by screen readers */}
+              <span className="absolute inset-x-6 bottom-5 text-center text-xs leading-snug font-medium text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none sm:bottom-6">
+                {p.name}
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );
 }
-
-/** A grid cell: its right and bottom lines (the grid draws the top and left ones). */
-const CELL =
-  "h-36 border-r border-b border-foreground/10 transition-[border-color] duration-700 group-data-[shown=false]/pl:border-transparent sm:h-44 lg:h-48";

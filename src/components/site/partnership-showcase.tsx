@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "iconoir-react";
+import { ArrowRight, OneFingerSelectHandGesture } from "iconoir-react";
 import type { Partnership } from "@/content/partnerships";
 import { cn } from "@/lib/utils";
 import gcmeMark from "@/assets/images/brand/gcme-mark-blue.png";
@@ -43,6 +43,8 @@ export function PartnershipShowcase({
   const rowRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
+  // a tapping hand on the first card says the cards open; it goes once one is opened
+  const [tried, setTried] = useState(false);
   const [boxes, setBoxes] = useState<Box[]>([]);
   const [shown, setShown] = useState(false);
   const [active, setActive] = useState<number | null>(null);
@@ -91,6 +93,7 @@ export function PartnershipShowcase({
   }, []);
 
   const choose = (i: number | null) => {
+    setTried(true);
     if (i === active) i = null;
     const prev = active;
     if (prev !== null) {
@@ -129,6 +132,7 @@ export function PartnershipShowcase({
   return (
     <section
       ref={sectionRef}
+      data-hide-header
       aria-labelledby="partnership-showcase-title"
       className={cn("relative isolate min-h-[46rem] overflow-hidden bg-[#0a0a0a] text-white xl:h-svh xl:min-h-[44rem]", inPage && "-mt-[var(--header-h)]")}
     >
@@ -151,13 +155,28 @@ export function PartnershipShowcase({
               transition: reduce ? "none" : `clip-path ${MASK_MS}ms ${EASE}, -webkit-clip-path ${MASK_MS}ms ${EASE}`,
             }}
           >
-            <Image src={p.image.src} alt="" fill sizes="100vw" placeholder="blur" className="object-cover" />
+            {/* open: a white page with the campaign's image on the right, fading into
+                the white on its left. A tall poster stands whole at full height; a wide
+                photo fills the right part; a small image keeps a size it can show sharply. */}
+            <div className="absolute inset-0 bg-white" />
+            <div
+              className="absolute inset-y-0 right-0 my-auto max-w-full"
+              style={{
+                aspectRatio: isWide(p) ? undefined : `${p.image.src.width} / ${p.image.src.height}`,
+                width: isWide(p) ? "58%" : undefined,
+                height: isWide(p) ? "100%" : `min(100%, ${Math.round(p.image.src.height * 1.4)}px)`,
+                maskImage: `linear-gradient(to right, transparent, #000 ${isWide(p) ? 50 : 40}%)`,
+                WebkitMaskImage: `linear-gradient(to right, transparent, #000 ${isWide(p) ? 50 : 40}%)`,
+              }}
+            >
+              <Image src={p.image.src} alt="" fill sizes="(min-width: 1280px) 62vw, 100vw" placeholder="blur" className="object-cover" />
+            </div>
           </div>
         );
       })}
 
       {/* Overlay: a light even tint so the photo stays visible */}
-      <div aria-hidden className={cn("absolute inset-0 -z-10 transition-colors duration-700", current ? "bg-black/30" : "bg-black/40")} />
+      <div aria-hidden className={cn("absolute inset-0 -z-10 transition-colors duration-700", current ? "bg-transparent" : "bg-black/40")} />
 
       {/* Left: the section intro, or the open campaign */}
       <div className={cn("mx-auto flex h-full max-w-[1920px] px-5 pt-20 pb-60 sm:px-10 sm:pb-80 lg:px-20 lg:pb-96 xl:items-center xl:py-24", inPage && "pt-[calc(var(--header-h)+4rem)] xl:pt-[calc(var(--header-h)+2rem)]")}>
@@ -166,7 +185,7 @@ export function PartnershipShowcase({
           className={cn(
             "ps-rise",
             current
-              ? "w-full max-w-[28rem] rounded-xl bg-black/15 p-7 backdrop-blur-[6px] sm:p-8"
+              ? "w-full max-w-[30rem] text-foreground wide:max-w-[32rem] 2xl:max-w-[36rem] 3xl:max-w-[44rem]"
               : "max-w-3xl",
           )}
         >
@@ -176,31 +195,31 @@ export function PartnershipShowcase({
                 <span className="inline-flex h-6 items-center rounded-full px-3 text-[0.7rem] leading-none font-semibold tracking-[0.08em] uppercase backdrop-blur-sm bg-accent/90 text-foreground">
                   {current.tag}
                 </span>
-                <span className="inline-flex h-6 items-center rounded-full px-3 text-[0.7rem] leading-none font-semibold tracking-[0.08em] uppercase backdrop-blur-sm bg-white/20 text-white">
+                <span className="inline-flex h-6 items-center rounded-full px-3 text-[0.7rem] leading-none font-semibold tracking-[0.08em] uppercase bg-muted text-foreground">
                   {current.period}
                 </span>
               </div>
-              <h3 className="mt-6 text-3xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-4xl">{current.title}</h3>
+              <h3 className="mt-6 text-4xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-6xl wide:text-7xl 3xl:text-8xl">{current.title}</h3>
               {current.localName && (
-                <p lang="am" className="mt-2 text-lg font-medium text-white/85">
+                <p lang="am" className="mt-3 text-xl font-semibold text-[#a8461f] sm:text-2xl">
                   {current.localName}
                 </p>
               )}
-              <p className="mt-5 text-[0.95rem] leading-relaxed text-white/85">{current.summary}</p>
-              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-7">
+              <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">{current.summary}</p>
+              <dl className="mt-9 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-foreground/10 pt-7">
                 {current.results.slice(0, 4).map((r) => (
                   <div key={r.label} className="flex flex-col-reverse justify-end">
-                    <dt className="mt-1 text-xs leading-snug text-white/75">{r.label}</dt>
-                    <dd className="text-3xl leading-none font-semibold tracking-[-0.02em] tabular-nums sm:text-[2.5rem]">{r.value}</dd>
+                    <dt className="mt-1.5 text-sm leading-snug text-muted-foreground">{r.label}</dt>
+                    <dd className="text-4xl leading-none font-bold tracking-[-0.03em] text-primary tabular-nums sm:text-5xl 3xl:text-6xl">{r.value}</dd>
                   </div>
                 ))}
               </dl>
               {/* the partnership: our logo beside each partner church's */}
               <div className="mt-9 flex items-center gap-2.5">
-                <span title="Great Commission Ministry Ethiopia" className="grid size-11 place-items-center rounded-full bg-white p-2.5">
+                <span title="Great Commission Ministry Ethiopia" className="grid size-11 place-items-center rounded-full bg-white p-2.5 ring-1 ring-foreground/10">
                   <Image src={gcmeMark} alt="Great Commission Ministry Ethiopia" className="h-full w-auto" sizes="24px" />
                 </span>
-                <span aria-hidden className="text-sm text-white/60">×</span>
+                <span aria-hidden className="text-sm text-muted-foreground">×</span>
                 {current.partners.slice(0, 2).map((name) => (
                   <PartnerMark key={name} name={name} />
                 ))}
@@ -208,14 +227,14 @@ export function PartnershipShowcase({
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href={`/impact/${current.slug}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-foreground transition-colors hover:bg-white/90"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
                 >
                   Read the full story <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <button
                   type="button"
                   onClick={() => choose(null)}
-                  className="px-2 text-sm font-semibold text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+                  className="px-2 text-sm font-semibold text-foreground/75 underline-offset-4 transition-colors hover:text-foreground hover:underline"
                 >
                   Close
                 </button>
@@ -304,6 +323,11 @@ export function PartnershipShowcase({
                 <span className="block text-sm leading-tight font-semibold sm:text-lg">{p.title}</span>
                 <span className="mt-1 block text-xs text-white/75 sm:text-sm">{p.kicker.split("·").pop()?.trim()}</span>
               </span>
+              {i === 0 && !tried && active === null && entered && (
+                <span aria-hidden className="ps-hint pointer-events-none absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-white text-foreground shadow-lg sm:top-4 sm:right-4 sm:size-12">
+                  <OneFingerSelectHandGesture className="size-5 sm:size-6" />
+                </span>
+              )}
               {/* open / keyboard-focus outline */}
               <span
                 aria-hidden
@@ -321,11 +345,18 @@ export function PartnershipShowcase({
       <style>{`
         .ps-rise { animation: ps-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) ${MASK_MS * 0.35}ms both; }
         @keyframes ps-rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
-        @media (prefers-reduced-motion: reduce) { .ps-rise { animation: none } }
+        .ps-hint { animation: ps-tap 1.6s ease-in-out ${ENTER_MS + 400}ms infinite both; }
+        .ps-hint::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid white; animation: ps-ring 1.6s ease-out ${ENTER_MS + 400}ms infinite; opacity: 0; }
+        @keyframes ps-tap { 0%, 100% { transform: none } 30% { transform: scale(0.86) } 45% { transform: none } }
+        @keyframes ps-ring { 0%, 25% { opacity: 0; transform: scale(1) } 35% { opacity: 0.9 } 100% { opacity: 0; transform: scale(1.8) } }
+        @media (prefers-reduced-motion: reduce) { .ps-rise, .ps-hint, .ps-hint::after { animation: none } }
       `}</style>
     </section>
   );
 }
+
+/** A wide photo fills the right part of the screen when open; a poster or square stands whole. */
+const isWide = (p: Partnership) => p.image.src.width > p.image.src.height;
 
 /**
  * A partner church's logo. Until a church sends its logo we show its initials
@@ -335,7 +366,7 @@ function PartnerMark({ name }: { name: string }) {
   const logo = partnerLogos[name];
   if (logo)
     return (
-      <span title={name} className="grid size-11 place-items-center overflow-hidden rounded-full bg-white p-0.5">
+      <span title={name} className="grid size-11 place-items-center overflow-hidden rounded-full bg-white p-0.5 ring-1 ring-foreground/10">
         <Image src={logo} alt={name} className="size-full rounded-full object-cover" sizes="44px" />
       </span>
     );
@@ -350,7 +381,7 @@ function PartnerMark({ name }: { name: string }) {
       role="img"
       aria-label={name}
       title={name}
-      className="grid size-11 place-items-center rounded-full bg-white/90 text-[0.65rem] font-bold tracking-wide text-foreground"
+      className="grid size-11 place-items-center rounded-full bg-muted text-[0.65rem] font-bold tracking-wide text-foreground"
     >
       {initials}
     </span>

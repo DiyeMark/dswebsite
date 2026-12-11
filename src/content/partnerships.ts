@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import fullGospelLogo from "@/assets/images/partners/full-gospel.png";
 import kaleHiwotLogo from "@/assets/images/partners/kale-hiwot.png";
 import ecfHararLogo from "@/assets/images/partners/ecf-harar.png";
+import antsokiaLogo from "@/assets/images/partners/antsokia.png";
 import cruLogo from "@/assets/images/partners/cru.png";
 import cvLogo from "@/assets/images/partners/cv.png";
 import ecfeLogo from "@/assets/images/partners/ecfe.png";
@@ -32,9 +33,8 @@ const picks: { slug: string; tag: string; image: Media; placeholderImage?: boole
   {
     slug: "full-gospel-church-city-outreach",
     tag: "Campaign",
-    // TODO: photo from the Ethiopian Full Gospel Church campaign (2024). Stand-in for now.
-    image: photos.trainingSession,
-    placeholderImage: true,
+    // day 19 poster of the campaign (#ኢየሱስ_ሰውን_ሁሉ_ይወዳል)
+    image: posters.jesusLovesEveryone,
   },
   {
     slug: "hope-for-harar",
@@ -45,7 +45,7 @@ const picks: { slug: string; tag: string; image: Media; placeholderImage?: boole
   {
     slug: "misikr-negn",
     tag: "Campaign",
-    // TODO: a larger image of the campaign; the poster is only 414 px.
+    // the campaign's square poster (1280 px)
     image: posters.misikrNegn2023,
   },
 ];
@@ -67,6 +67,7 @@ export const partnerLogos: Partial<Record<string, StaticImageData>> = {
   "Kale Hiwot Church": kaleHiwotLogo,
   "Kolfe Kale Hiwot Church": kaleHiwotLogo,
   "Evangelical Church Fellowship of Harar": ecfHararLogo,
+  "Antsokia movement": antsokiaLogo,
 };
 
 /**

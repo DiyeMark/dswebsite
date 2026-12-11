@@ -19,6 +19,14 @@ export const site = {
     email: "TODO@dsethiopia.org", // TODO: shared partnerships inbox
     phone: "TODO", // TODO: office phone, e.g. "+251 11 000 0000"
     city: "Addis Ababa, Ethiopia",
+    /** The office, shown in the footer. */
+    office: {
+      building: "Holy City Center Building, 7th Floor",
+      unit: "Digital Strategy Office",
+      org: "Great Commission Ministry Ethiopia",
+      map: "https://maps.app.goo.gl/safwUc2JoKzgPGxV6",
+    },
+    person: { name: "Senay Kumelachew", title: "Digital Strategy Director", email: "senay.kumelachew@gcmethiopia.org" },
   },
   links: {
     gcme: "https://gcmethiopia.org",

@@ -105,7 +105,7 @@ export const reports: {
   book: { color: string; thickness: number };
 }[] = [
   { year: "2026", headline: "January–September", stats: ["48.5M impressions", "48,438 decisions"], photo: photos.bootcampClosing2026, book: { color: "#12355b", thickness: 44 } },
-  { year: "2025", headline: "Annual report", stats: ["53M impressions", "12,515 trained"], photo: photos.campusSummit2025, book: { color: "#e3a92b", thickness: 54 } },
+  { year: "2025", headline: "Annual report", stats: ["53M impressions", "12,515 trained"], photo: photos.campusSummit2025, pdf: "/reports/ds-report-2025.pdf", cover: "/reports/covers/ds-report-2025.jpg", book: { color: "#094532", thickness: 46 } },
   { year: "2024", headline: "Annual report", stats: ["24M impressions", "14,648 connected to mentors"], photo: photos.hackaddis2024, pdf: "/reports/ds-report-2024.pdf", cover: "/reports/covers/ds-report-2024.jpg", book: { color: "#b3a6e6", thickness: 42 } },
   { year: "2023", headline: "Annual report", stats: ["16.5M impressions", "66,740 decisions"], photo: photos.campusRetreat2023, pdf: "/reports/ds-report-2023.pdf", cover: "/reports/covers/ds-report-2023.jpg", book: { color: "#2b1d17", thickness: 50 } },
   { year: "2022", headline: "Annual report", stats: ["21M impressions", "9,431 trained"], photo: photos.regionalSummit2022, pdf: "/reports/ds-report-2022.pdf", cover: "/reports/covers/ds-report-2022.jpg", book: { color: "#1f4e9c", thickness: 40 } },
