@@ -3,6 +3,7 @@ import fullGospelLogo from "@/assets/images/partners/full-gospel.png";
 import kaleHiwotLogo from "@/assets/images/partners/kale-hiwot.png";
 import ecfHararLogo from "@/assets/images/partners/ecf-harar.png";
 import antsokiaLogo from "@/assets/images/partners/antsokia.png";
+import cdtrcLogo from "@/assets/images/partners/cdtrc.png";
 import cruLogo from "@/assets/images/partners/cru.png";
 import cvLogo from "@/assets/images/partners/cv.png";
 import ecfeLogo from "@/assets/images/partners/ecfe.png";
@@ -91,6 +92,6 @@ export const partnerOrgs: { name: string; short: string; logo?: StaticImageData 
   { name: "CV (Christian Vision)", short: "CV", logo: cvLogo }, // site
   { name: "Jesus Film Project", short: "JFP", logo: jesusFilmLogo }, // site
   { name: "OneHope", short: "OH", logo: oneHopeLogo }, // site
-  // TODO: CDTRC's full name and logo
-  { name: "CDTRC", short: "CDTRC" },
+  // TODO: CDTRC's full name
+  { name: "CDTRC", short: "CDTRC", logo: cdtrcLogo },
 ];

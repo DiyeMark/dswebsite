@@ -26,7 +26,8 @@ export const site = {
       org: "Great Commission Ministry Ethiopia",
       map: "https://maps.app.goo.gl/safwUc2JoKzgPGxV6",
     },
-    person: { name: "Senay Kumelachew", title: "Digital Strategy Director", email: "senay.kumelachew@gcmethiopia.org" },
+    /** Office phone numbers, shown in the footer (as dialled from abroad). */
+    phones: ["+251910826027", "+251911241280"],
   },
   links: {
     gcme: "https://gcmethiopia.org",

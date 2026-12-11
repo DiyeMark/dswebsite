@@ -92,7 +92,7 @@ Easing: `EASE_OUT` `cubic-bezier(0.22, 1, 0.36, 1)` for things arriving; `EASE_I
 | Figures band | `GaraFigures` | Four joined cells on grey, blue numbers count up |
 | Quote on navy | `GaraQuote` | Gold quote mark, words rise from masks, gold caption |
 | Closing band | `CtaBand` | Verse or call to action over the hills, fading into the footer |
-| Footer | `Footer` | Black, revealed behind the closing band. Logo; menus (Our work, Get involved, Connect, then Contact us: office linked to the map, contact person and email); Partner with us (gold) with Give (outline) under it. Bottom row: © left, Back to top right. Normal capitals (first letter of each label), not all lowercase. Office and contact live in `site.contact` |
+| Footer | `Footer` | Black, revealed behind the closing band. Logo; menus (Our work, Get involved, Connect, then Contact us: office linked to the map, then the office phone numbers); Partner with us (gold) with Give (outline) under it. Bottom row: © left, Back to top right. Normal capitals (first letter of each label), not all lowercase. Office and contact live in `site.contact` |
 | Products hero | `ProductsHero` | Two-line title beside a journey map: a dashed route draws through three coloured stops, product logos pop in around them and float |
 | Colour bands | `ProductGroupBand` | One full-width band per journey step (gold, terracotta, green, navy): huge number rising from a mask, sticky title left, joined white product cards right with a "Visit" pill |
 | Doors hero | `ResourcesHero` | Two-line title beside "Which sounds like you?": coloured pill links, one per need, slide in and jump to their part of the page |

@@ -13,11 +13,11 @@ import { UncoverReveal } from "./uncover-reveal";
  * behind the page, so the closing photo scrolls up and uncovers it (main is z-10
  * above it in layout.tsx). Headings and links fade up one after another as it is
  * uncovered (data-reveal = order). The connect column ends with "contact us":
- * the office (linked to the map) and the contact person.
+ * the office (linked to the map) and the office phone numbers.
  */
 export function Footer() {
   const email = site.contact.email.includes("TODO") ? null : site.contact.email;
-  const { office, person } = site.contact;
+  const { office, phones } = site.contact;
   const columns = [
     ...footerNav,
     {
@@ -80,11 +80,14 @@ export function Footer() {
                         {site.contact.city}
                       </p>
                       <p className="xl:whitespace-nowrap">
-                        <span className="text-white">{person.name}</span>, {person.title}
-                        <br />
-                        <a href={`mailto:${person.email}`} className="transition-colors hover:text-white">
-                          {person.email}
-                        </a>
+                        {phones.map((n, k) => (
+                          <span key={n}>
+                            {k > 0 && <br />}
+                            <a href={`tel:${n}`} className="transition-colors hover:text-white">
+                              {n.replace(/^(\+251)(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4")}
+                            </a>
+                          </span>
+                        ))}
                       </p>
                     </address>
                   </>
